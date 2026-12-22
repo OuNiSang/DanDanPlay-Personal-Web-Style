@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html data-web1-page="login" lang="zh-CN">
+
+<head>
+	<title>@Model.WebSiteName</title>
+	<meta charset="UTF-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="shortcut icon" href="css/icon.png" type="image/x-icon" />
+	<link href="css/bootstrap-5.3.3.min.css" rel="stylesheet">
+	<link href="css/font-awesome-all-6.5.2.min.css" rel="stylesheet">
+	@Partial['style.sshtml'];
+	<style type="text/css">
+		.login-container {
+			background: rgba(255, 255, 255, 0.8);
+			padding: 3rem 2rem;
+			border-radius: 8px;
+			box-shadow: 0 12px 12px rgba(0, 0, 0, 0.3);
+			max-width: 400px;
+			width: 100%;
+			text-align: center;
+		}
+
+		.login-container h4 {
+			margin-bottom: 1.5rem;
+			color: #333;
+		}
+
+		.input-group {
+			margin-bottom: 1rem;
+		}
+
+		.input-group-text {
+			background-color: #376ea9;
+			/* 更改为蓝色 */
+			color: white;
+			border: none;
+		}
+
+		.form-control {
+			border: 1px solid #ddd;
+			border-radius: 0 4px 4px 0;
+		}
+
+		.form-control:focus {
+			border-color: #376ea9;
+			/* 更改为蓝色 */
+			box-shadow: none;
+		}
+
+		.remember {
+			display: flex;
+			align-items: right;
+			justify-content: start;
+			color: #333;
+			margin-bottom: 1rem;
+		}
+
+		.remember input {
+			margin-right: 0.5rem;
+		}
+
+		.login-btn {
+			background-color: #376ea9;
+			color: white;
+			border: none;
+			padding: 0.5rem 1rem;
+			border-radius: 4px;
+			width: 100%;
+			cursor: pointer;
+		}
+
+		.login-btn:hover {
+			background-color: #5894d3;
+		}
+
+		.links {
+			font-size: 0.8rem;
+			margin-top: 1rem;
+			word-break: break-all;
+		}
+
+		.links a {
+			color: #376ea9;
+			text-decoration: none;
+		}
+
+		.links a:hover {
+			text-decoration: underline;
+		}
+
+		.error-message {
+			color: red;
+			margin-top: 1rem;
+		}
+	</style>
+<script>document.write(window.Web1Edition === 'b' ? '<link rel="stylesheet" href="css/rhine-edition.css?ui=803234a5216f77"><script defer src="js/rhine-edition.js?ui=03810c6c7630b1"><\/script>\n' : window.Web1Edition === 'a' ? '<link rel="stylesheet" href="css/studio-edition.css?ui=0c4beb0780c2d3"><script defer src="js/studio-edition.js?ui=3a9133cd1e587f"><\/script>\n' : '');document.currentScript.remove();</script>
+</head>
+
+<body>
+<script>Web1UiVersion.markup(["<div class=\"login-container\">\n\t\t<h4>登录", "<main class=\"ed-entry\">\n        <div class=\"ed-entry-art\" aria-hidden=\"true\">\n            <div class=\"ed-sleeve\">\n                <div class=\"ed-entry-cd\">\n                    <div class=\"ed-entry-print\">\n                        <div class=\"ed-label-ring\"></div>\n                        <div class=\"ed-entry-rings\"></div>\n                        <b>01</b><small>DANDANPLAY</small>\n                    </div>\n                </div>\n                <div class=\"ed-entry-pocket\">\n                    <i class=\"fas fa-play\"></i>\n                    <div class=\"ed-entry-stripes\"></div>\n                </div>\n            </div>\n        </div>\n        <div class=\"login-container\">\n\t\t<div class=\"ed-entry-brand\"><i class=\"fas fa-play\" aria-hidden=\"true\"></i><span>"]);</script>@Model.WebSiteName<script>Web1UiVersion.markup(["</h4>", "</span></div>\n        <h1>登录媒体库</h1>"]);</script>
+		<form method="post">
+<script>Web1UiVersion.markup(["<div class=\"input-group\">", "<label class=\"ed-entry-label\" for=\"entryUsername\">用户名</label>\n        <div class=\"input-group\">"]);</script>
+				<span class="input-group-text"><i class="fas fa-user"></i></span>
+<script>Web1UiVersion.markup(["<input type=\"text\" name=\"Username\" class=\"form-control\" placeholder=\"用户名\" required />", "<input type=\"text\" name=\"Username\" id=\"entryUsername\" autocomplete=\"username\" class=\"form-control\" placeholder=\"输入用户名\" required />"]);</script>
+			</div>
+<script>Web1UiVersion.markup(["<div class=\"input-group\">", "<label class=\"ed-entry-label\" for=\"entryPassword\">密码</label>\n        <div class=\"input-group\">"]);</script>
+				<span class="input-group-text"><i class="fas fa-key"></i></span>
+<script>Web1UiVersion.markup(["<input type=\"password\" name=\"Password\" class=\"form-control\" placeholder=\"密码\" required />", "<input type=\"password\" name=\"Password\" id=\"entryPassword\" autocomplete=\"current-password\" class=\"form-control\" placeholder=\"输入密码\" required />\n                <button type=\"button\" id=\"edEye\" title=\"显示密码\" aria-label=\"显示密码\" aria-pressed=\"false\"><i class=\"fas fa-eye\" aria-hidden=\"true\"></i></button>"]);</script>
+			</div>
+			<div class="remember">
+				<input type="checkbox" name="RememberMe" id="RememberMe" />
+				<label for="RememberMe">记住我</label>
+			</div>
+<script>Web1UiVersion.markup(["<button type=\"submit\" class=\"login-btn\">登录</button>", "<button type=\"submit\" class=\"login-btn\">登录<i class=\"fas fa-arrow-right\" aria-hidden=\"true\"></i></button>"]);</script>
+		</form>
+		@If.Error
+<script>Web1UiVersion.markup(["<div class=\"error-message\">", "<div class=\"error-message\" role=\"alert\">"]);</script>
+			用户名或密码错误
+		</div>
+		@EndIf
+	</div>
+<script>Web1UiVersion.markup(["", "</main>"]);</script>
+</body>
+
+</html>

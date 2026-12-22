@@ -4,7 +4,13 @@ Copyright (C) 2024-present, Gaoxing Zhao
 This package contains unmodified official @libmedia/avplayer 1.3.1 UMD
 files and selected official E-AC-3, HEVC, audio-resampling and time-stretch
 WebAssembly modules. The original package.json and README.md are retained.
-Web1's adapter is separate from these replaceable library files.
+Web1 4.0 additionally ships a modified alternative to dist/umd/avplayer.js:
+dist/umd/avplayer-web1-ff4a3264c34184.js (LGPL-3.0-or-later).
+The original entry is retained. The alternative replaces the AudioData
+to AVFrame adapter of module 59243 on 2026-12-12. The added code is
+included in readable form in that file. To rebuild the alternative from
+the included original, use scripts/rebuild-audio-bridge.py in tag 4.0.
+This does not change the upstream decoder WASM.
 
 Official project and pinned source:
 https://github.com/zhaohappy/libmedia/tree/152f629d3021fd8013efa464fcb7b55f9fbe7753

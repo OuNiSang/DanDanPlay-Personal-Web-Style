@@ -2312,21 +2312,17 @@
         node.__hero3ArtworkReveal.oncancel = function () { node.__hero3ArtworkReveal = null; };
     }
 
-    function updateCardArtwork(item) {
+    function updateCardArtwork(item, allowUpgrade) {
         var card = qs('.hero3__card[data-anime-id="' + String(item.id).replace(/"/g, '\\"') + '"]', dom.orbit);
         var image = card ? qs('.hero3__poster', card) : null;
         if (!image || !item.poster) return;
-        // Once the real rack has been promoted, keep its visual media frozen
-        // for the lifetime of this Hero session. Detail hydration can improve
-        // poster ranking after the entrance has finished; replacing an already
-        // composited face during navigation forces a new decode/raster pass and
-        // reads as a blank-frame/card-switch artifact. Text metadata can still
-        // refresh independently through updateCardMetadata().
+        // Metadata hydration stays frozen. The explicit artwork channel may
+        // promote a decoded, same-title upgrade using a temporary opacity layer;
+        // it never owns the case transform or restarts the entrance.
         var currentPoster = image.getAttribute('src') || '';
-        if (state.rackArtworkReady && card.__hero3ArtworkCommitted && currentPoster && currentPoster !== item.poster) return;
+        if (!allowUpgrade && state.rackArtworkReady && card.__hero3ArtworkCommitted && currentPoster && currentPoster !== item.poster) return;
         image.dataset.poster = item.poster;
         if (!card.__hero3ArtworkRequested) return;
-        setSpineArtwork(card, item.poster);
         if (image.getAttribute('src') === item.poster) return;
         var token = (card.__hero3ArtworkToken || 0) + 1;
         card.__hero3ArtworkToken = token;
@@ -2334,13 +2330,13 @@
             if (!loaded || !image.isConnected || !card.__hero3ArtworkRequested ||
                 card.__hero3ArtworkToken !== token || image.getAttribute('src') === item.poster) return;
             var discArtwork = card ? qs('.hero3__disc-art', card) : null;
-            image.src = item.poster;
+            if (allowUpgrade && window.HeroArtwork) HeroArtwork.swap(image, item.poster, false);
+            else image.src = item.poster;
             setDiscArtwork(discArtwork, item.poster);
             setSpineArtwork(card, item.poster);
             card.__hero3ArtworkCommitted = true;
             card.classList.add('has-rack-artwork');
-            revealArtwork(image);
-            revealArtwork(discArtwork);
+            if (!allowUpgrade) { revealArtwork(image); revealArtwork(discArtwork); }
         });
     }
 
@@ -3312,9 +3308,13 @@
         }, true);
     }
 
+    var artworkRequests = {};
     function updateArtwork(animeId, url, kind) {
         var id = String(animeId || '');
         if (!id || !url) return;
+        var requestKey = id + ':' + (kind === 'poster' ? 'poster' : 'backdrop');
+        var request = (artworkRequests[requestKey] || 0) + 1;
+        artworkRequests[requestKey] = request;
         var artworkIndex = state.items.findIndex(function (item) { return item.id === id; });
         var isPreHydrateActive = artworkIndex < 0 && !state.items.length;
         var isActiveArtwork = isPreHydrateActive || artworkIndex === state.activeIndex;
@@ -3335,7 +3335,10 @@
                 posterChanged = true;
                 if (!item.backdrop || item.backdropKind === 'poster') item.backdrop = url;
             }
-            if (posterChanged) updateCardArtwork(item);
+            if (posterChanged) {
+                updateCardArtwork(item, true);
+                if (state.items[state.activeIndex] && state.items[state.activeIndex].id === id) syncDiscArtwork(item);
+            }
             if (state.items[state.activeIndex] && state.items[state.activeIndex].id === id) {
                 updateBackdrop(item, false, false);
             } else if (state.backdropIntentId === id) {
@@ -3347,7 +3350,7 @@
             reason: 'artwork',
             priority: isActiveArtwork ? 'high' : 'auto'
         }).then(function (loaded) {
-            if (loaded) state.pool.forEach(apply);
+            if (loaded && artworkRequests[requestKey] === request) state.pool.forEach(apply);
         });
     }
 

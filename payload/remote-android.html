@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html data-web1-page="remote-android" lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="css/icon.png" type="image/x-icon" />
+    <title>@Model.WebSiteName - 安卓概念版遥控器</title>
+    <link href="css/bootstrap-5.3.3.min.css" rel="stylesheet">
+    <link href="css/font-awesome-all-6.5.2.min.css" rel="stylesheet">
+    @Partial['style.sshtml'];
+    <link href="css/remote-android.css?v=@Model.StaticResourceVersion" rel="stylesheet">
+<script>document.write(window.Web1Edition === 'b' ? '<link rel="stylesheet" href="css/rhine-edition.css?ui=803234a5216f77"><script defer src="js/rhine-edition.js?ui=03810c6c7630b1"><\/script>\n' : window.Web1Edition === 'a' ? '<link rel="stylesheet" href="css/studio-edition.css?ui=0c4beb0780c2d3"><script defer src="js/studio-edition.js?ui=3a9133cd1e587f"><\/script>\n' : '');document.currentScript.remove();</script>
+</head>
+
+<body>
+    <div class="container">
+        <header class="d-flex justify-content-between align-items-center">
+<script>Web1UiVersion.markup(["<h1><i class=\"fas fa-mobile-alt\"></i> 安卓概念版遥控器</h1>", "<h1><i class=\"fas fa-mobile-alt\"></i> 安卓概念版遥控器</h1><button id=\"theme-toggle\" class=\"btn theme-toggle\" type=\"button\" aria-label=\"切换明暗\"></button>"]);</script>
+            <a href="index.html" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> 返回首页
+            </a>
+        </header>
+
+        <main class="remote-container">
+<script>Web1UiVersion.markup(["", "<div id=\"edRemoteNotice\" role=\"alert\" hidden><span></span><button type=\"button\" class=\"btn\">重试</button></div>"]);</script>
+            <!-- 连接设置 -->
+            <section class="connection-panel">
+<script>Web1UiVersion.markup(["<div class=\"connection-form\">\n                    <input type=\"text\" class=\"form-control\" id=\"serverIp\" placeholder=\"安卓版接收端IP地址\" value=\"127.0.0.1\">\n                    <input type=\"number\" class=\"form-control\" id=\"serverPort\" placeholder=\"端口\" value=\"12345\" style=\"max-width: 100px;\">", "<div class=\"connection-form\"><span id=\"edPeer\" hidden></span>\n                    <input type=\"text\" class=\"form-control\" id=\"serverIp\" aria-label=\"接收端地址\" placeholder=\"安卓版接收端IP地址\" value=\"127.0.0.1\">\n                    <input type=\"number\" class=\"form-control\" id=\"serverPort\" aria-label=\"端口\" min=\"1\" max=\"65535\" placeholder=\"端口\" value=\"12345\" style=\"max-width: 100px;\">"]);</script>
+                    <button class="btn btn-primary btn-connect" id="connectBtn">连接</button>
+                </div>
+<script>Web1UiVersion.markup(["<div class=\"connection-status status-disconnected\" id=\"connectionStatus\">", "<div class=\"connection-status status-disconnected\" id=\"connectionStatus\" role=\"status\">"]);</script>
+                    <i class="fas fa-circle"></i>
+                    <span id="statusText">未连接</span>
+                </div>
+            </section>
+
+            <!-- 当前播放信息 -->
+            <section class="player-info">
+<script>Web1UiVersion.markup(["<span class=\"player-status status-stopped\" id=\"playerStatus\">", "<div class=\"ed-readout\">\n                <span class=\"ed-source\"><i></i>ANDROID</span>\n                <span class=\"player-status status-stopped\" id=\"playerStatus\" role=\"status\">"]);</script>
+                    <i class="fas fa-stop"></i> 未播放
+                </span>
+
+<script>Web1UiVersion.markup(["<div class=\"current-media\">", "</div>\n                <div class=\"ed-timer\" aria-hidden=\"true\"><div class=\"ed-disc-face\"></div><div class=\"ed-dial\"><b id=\"edRemoteTime\">0:00</b><small id=\"edRemaining\"></small></div></div>\n                <div class=\"current-media\" aria-live=\"polite\">"]);</script>
+                    <div class="media-title" id="mediaTitle">未连接到设备</div>
+                    <div class="media-subtitle" id="mediaSubtitle">&nbsp;</div>
+                </div>
+
+                <!-- 进度条 -->
+                <div class="progress-section">
+                    <div class="time-display">
+                        <span id="currentTime">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+<script>Web1UiVersion.markup(["<div class=\"progress-bar-container\" id=\"progressBar\">", "<div class=\"progress-bar-container\" id=\"progressBar\" aria-label=\"播放位置\" role=\"slider\" tabindex=\"-1\" aria-disabled=\"true\" aria-valuenow=\"0\" aria-valuemin=\"0\" aria-valuemax=\"0\">"]);</script>
+                        <div class="progress-bar-fill" id="progressFill" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 播放控制 -->
+            <section class="control-panel">
+                <div class="control-section">
+                    <div class="control-section-title">
+                        <i class="fas fa-play-circle"></i>
+                        <span>播放控制</span>
+                    </div>
+                    <div class="playback-controls">
+<script>Web1UiVersion.markup(["<button class=\"control-btn control-btn-large btn-primary-control\" id=\"playPauseBtn\" title=\"播放/暂停\" disabled>", "<button class=\"control-btn control-btn-large btn-primary-control\" id=\"playPauseBtn\" aria-label=\"播放\" title=\"播放/暂停\" disabled>"]);</script>
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="control-btn control-btn-small btn-danger-control" id="stopBtn" title="停止" disabled>
+                            <i class="fas fa-stop"></i>
+                        </button>
+                    </div>
+                    <div class="volume-control">
+<script>Web1UiVersion.markup(["<button class=\"btn btn-outline-secondary\" id=\"muteBtn\" disabled>", "<button class=\"btn btn-outline-secondary\" id=\"muteBtn\" aria-label=\"静音或恢复音量\" disabled>"]);</script>
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+<script>Web1UiVersion.markup(["<input type=\"range\" class=\"form-range volume-slider\" id=\"volumeSlider\" min=\"0\" max=\"100\" value=\"50\" disabled>", "<input type=\"range\" class=\"form-range volume-slider\" id=\"volumeSlider\" aria-label=\"音量\" min=\"0\" max=\"100\" value=\"50\" disabled>"]);</script>
+                        <span class="volume-value" id="volumeValue">50%</span>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <div class="control-section-title">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>播放速度</span>
+                    </div>
+                    <div class="speed-controls">
+                        <button class="btn btn-outline-secondary btn-sm" data-speed="0.5" disabled>0.5x</button>
+                        <button class="btn btn-outline-secondary btn-sm" data-speed="0.75" disabled>0.75x</button>
+                        <button class="btn btn-outline-secondary btn-sm active" data-speed="1.0" disabled>1.0x</button>
+                        <button class="btn btn-outline-secondary btn-sm" data-speed="1.25" disabled>1.25x</button>
+                        <button class="btn btn-outline-secondary btn-sm" data-speed="1.5" disabled>1.5x</button>
+                        <button class="btn btn-outline-secondary btn-sm" data-speed="2.0" disabled>2.0x</button>
+                        <button class="btn btn-outline-secondary btn-sm" data-speed="3.0" disabled>3.0x</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <div class="control-section-title">
+                        <i class="fas fa-sun"></i>
+                        <span>亮度调整</span>
+                    </div>
+                    <div class="brightness-controls">
+<script>Web1UiVersion.markup(["<button class=\"btn btn-outline-secondary\" id=\"brightnessDownBtn\" disabled style=\"width: 45px;\">", "<button class=\"btn btn-outline-secondary\" id=\"brightnessDownBtn\" aria-label=\"降低亮度\" disabled style=\"width: 45px;\">"]);</script>
+                            <i class="fas fa-minus"></i>
+                        </button>
+<script>Web1UiVersion.markup(["<input type=\"range\" class=\"form-range brightness-slider\" id=\"brightnessSlider\" min=\"0\" max=\"100\" value=\"50\" disabled style=\"flex: 1; margin: 0 10px;\">\n                        <button class=\"btn btn-outline-secondary\" id=\"brightnessUpBtn\" disabled style=\"width: 45px;\">", "<input type=\"range\" class=\"form-range brightness-slider\" id=\"brightnessSlider\" aria-label=\"亮度\" min=\"0\" max=\"100\" value=\"50\" disabled style=\"flex: 1; margin: 0 10px;\">\n                        <button class=\"btn btn-outline-secondary\" id=\"brightnessUpBtn\" aria-label=\"提高亮度\" disabled style=\"width: 45px;\">"]);</script>
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <span class="brightness-value" id="brightnessValue">50%</span>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <div class="control-section-title">
+                        <i class="fas fa-forward"></i>
+                        <span>快速定位</span>
+                    </div>
+                    <div class="seek-controls">
+                        <button class="btn btn-outline-secondary btn-sm" data-seek="-30" disabled>
+                            <i class="fas fa-backward"></i> -30s
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" data-seek="-10" disabled>
+                            -10s
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" data-seek="-5" disabled>
+                            -5s
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" data-seek="5" disabled>
+                            +5s
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" data-seek="10" disabled>
+                            +10s
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" data-seek="30" disabled>
+                            <i class="fas fa-forward"></i> +30s
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 弹幕设置 -->
+            <section class="danmu-panel">
+<script>Web1UiVersion.markup(["<button class=\"danmu-toggle-btn\" id=\"danmuToggleBtn\">", "<button class=\"danmu-toggle-btn\" id=\"danmuToggleBtn\" aria-controls=\"danmuContent\" aria-expanded=\"false\">"]);</script>
+                    <span><i class="fas fa-comment-dots"></i> 弹幕设置</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+
+                <div class="danmu-content" id="danmuContent">
+                    <!-- 字体大小 -->
+                    <div class="danmu-setting-group">
+                        <div class="danmu-setting-label">
+                            <label for="danmuSize">弹幕字体大小</label>
+                            <span class="danmu-value-display" id="danmuSizeValue">40</span>
+                        </div>
+                        <input type="range" class="form-range danmu-slider" id="danmuSize" min="0" max="100" value="40" disabled>
+                    </div>
+
+                    <!-- 弹幕速度 -->
+                    <div class="danmu-setting-group">
+                        <div class="danmu-setting-label">
+                            <label for="danmuSpeed">弹幕速度</label>
+                            <span class="danmu-value-display" id="danmuSpeedValue">35</span>
+                        </div>
+                        <input type="range" class="form-range danmu-slider" id="danmuSpeed" min="0" max="100" value="35" disabled>
+                        <small class="text-muted">值越小速度越快</small>
+                    </div>
+
+                    <!-- 透明度 -->
+                    <div class="danmu-setting-group">
+                        <div class="danmu-setting-label">
+                            <label for="danmuAlpha">弹幕透明度</label>
+                            <span class="danmu-value-display" id="danmuAlphaValue">100</span>
+                        </div>
+                        <input type="range" class="form-range danmu-slider" id="danmuAlpha" min="0" max="100" value="100" disabled>
+                    </div>
+
+                    <!-- 描边宽度 -->
+                    <div class="danmu-setting-group">
+                        <div class="danmu-setting-label">
+                            <label for="danmuStoke">弹幕描边宽度</label>
+                            <span class="danmu-value-display" id="danmuStokeValue">20</span>
+                        </div>
+                        <input type="range" class="form-range danmu-slider" id="danmuStoke" min="0" max="100" value="20" disabled>
+                    </div>
+
+                    <!-- 弹幕显示选项 -->
+                    <div class="danmu-setting-group">
+                        <label style="font-weight: 500; display: block; margin-bottom: 10px;">弹幕显示类型</label>
+                        <div class="danmu-checkbox-group">
+                            <div class="danmu-checkbox-item">
+                                <input type="checkbox" id="showMobileDanmu" checked disabled>
+                                <label for="showMobileDanmu">滚动弹幕</label>
+                            </div>
+                            <div class="danmu-checkbox-item">
+                                <input type="checkbox" id="showBottomDanmu" checked disabled>
+                                <label for="showBottomDanmu">底部弹幕</label>
+                            </div>
+                            <div class="danmu-checkbox-item">
+                                <input type="checkbox" id="showTopDanmu" checked disabled>
+                                <label for="showTopDanmu">顶部弹幕</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 最大同屏数量 -->
+                    <div class="danmu-setting-group">
+                        <div class="danmu-setting-label">
+                            <label for="danmuMaxCount">弹幕最大同屏数量</label>
+                            <span class="danmu-value-display" id="danmuMaxCountValue">无限制</span>
+                        </div>
+<script>Web1UiVersion.markup(["<input type=\"number\" class=\"form-control\" id=\"danmuMaxCount\" min=\"0\" value=\"0\" placeholder=\"0表示无限制\" disabled>", "<input type=\"number\" class=\"form-control\" id=\"danmuMaxCount\" aria-label=\"弹幕最大同屏数量\" min=\"0\" value=\"0\" placeholder=\"0表示无限制\" disabled>"]);</script>
+                    </div>
+
+                    <!-- 最大显示行数 -->
+                    <div class="danmu-setting-group">
+                        <div class="danmu-setting-label">
+                            <label for="danmuMaxLine">弹幕最大显示行数</label>
+                            <span class="danmu-value-display" id="danmuMaxLineValue">无限制</span>
+                        </div>
+<script>Web1UiVersion.markup(["<input type=\"number\" class=\"form-control\" id=\"danmuMaxLine\" min=\"-1\" value=\"-1\" placeholder=\"-1表示无限制\" disabled>", "<input type=\"number\" class=\"form-control\" id=\"danmuMaxLine\" aria-label=\"弹幕最大显示行数\" min=\"-1\" value=\"-1\" placeholder=\"-1表示无限制\" disabled>"]);</script>
+                    </div>
+
+                    <!-- 其他选项 -->
+                    <div class="danmu-setting-group">
+                        <div class="danmu-checkbox-group">
+                            <div class="danmu-checkbox-item">
+                                <input type="checkbox" id="cloudDanmuBlock" checked disabled>
+                                <label for="cloudDanmuBlock">云屏蔽</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 语言选择 -->
+                    <div class="danmu-setting-group">
+                        <label for="danmuLanguage" style="font-weight: 500; display: block; margin-bottom: 8px;">弹幕语言</label>
+                        <select class="form-select" id="danmuLanguage" disabled>
+                            <option value="0">原始</option>
+                            <option value="1">简体中文</option>
+                            <option value="2">繁体中文</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p id="footerInfo">
+                @IfNot.IsAnonymous
+                当前用户: @Model.UserName
+                <a href="/web1/logout" class="btn btn-sm btn-outline-secondary">
+                    <i class="fas fa-sign-out-alt"></i> 退出登录
+                </a> |
+                @EndIf
+                @Model.ServerInfo
+            </p>
+        </footer>
+    </div>
+
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/bootstrap.bundle-5.3.3.min.js"></script>
+    <script>document.write(window.Web1Edition ? '<script src="js/dual-remote-android.js?v=@Model.StaticResourceVersion&amp;ui=416cd63f68c32f"><\/script>' : '<script src="js/remote-android.js?v=@Model.StaticResourceVersion"><\/script>');document.currentScript.remove();</script>
+
+
+</body>
+
+</html>
