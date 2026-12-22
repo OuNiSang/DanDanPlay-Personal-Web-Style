@@ -1,3 +1,7 @@
 # Keep curated runtime files byte-identical to the tested source and release ZIP.
 payload/** -text
 screenshots/** binary
+/INSTALL.md -text
+/manifest.txt -text
+/manage-style.bat -text
+/scripts/manage-style.ps1 -text

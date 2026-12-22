@@ -1,16 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html data-web1-page="index" lang="zh-CN" data-web1-v4-page="home">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="css/icon.png" type="image/x-icon">
     <title>@Model.WebSiteName</title>
-    <link href="css/bootstrap-5.3.3.min.css" rel="stylesheet">
-    <link href="css/font-awesome-all-6.5.2.min.css" rel="stylesheet">
+    <script src="js/theme.js?v=@Model.StaticResourceVersion&amp;ui=dual-1857-r1"></script>
+    <script>/* If the controller failed to load, the 3.x and stable assets still load exactly as static tags would. */
+    window.Web1Assets = (function (version) { return {
+        legacy: function (html) { if (version) version.legacy(html); else document.write(html); },
+        v4: function (html) { if (version) version.v4(html); }
+    }; })(window.Web1UiVersion);
+    Web1Assets.legacy('<link href="css/bootstrap-5.3.3.min.css" rel="stylesheet"><link href="css/font-awesome-all-6.5.2.min.css" rel="stylesheet">');</script>
     @Partial['style.sshtml'];
     <script>
     (function () {
         try {
+            if (window.Web1UiVersion && window.Web1UiVersion.isV4Desktop()) return;
             var startAtHero = !window.location.hash;
             if (startAtHero && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
             if (startAtHero) {
@@ -24,6 +30,21 @@
     })();
     </script>
     <style>
+
+    #web1-versions {
+        width: min(296px, 88vw); margin: auto; padding: 16px; border: 1px solid #81889155; border-radius: 16px;
+        background: #171c23; color: #eff3f7; box-shadow: 0 16px 60px #0005;
+    }
+    #web1-versions::backdrop { background: #090d1580; }
+    html[data-theme=light] #web1-versions { background: #fafafa; color: #18212b; }
+    #web1-versions form { display: flex; align-items: center; justify-content: space-between; margin: 0 0 6px; padding-left: 12px; }
+    #web1-versions button { background: transparent; color: inherit; border: 0; font: inherit; text-align: left; border-radius: 9px; min-height: 44px; padding: 8px 12px; }
+    #web1-versions form button { font-size: 22px; min-width: 44px; text-align: center; }
+    #web1-versions > button { width: 100%; margin-top: 2px; }
+    #web1-versions button[hidden] { display: none; }
+    #web1-versions button:hover, #web1-versions button:focus-visible { background: #87919f30; }
+    #web1-versions button[aria-pressed=true] { background: #8cacae35; font-weight: 700; }
+    #web1-versions button[aria-pressed=true]::after { content: '✓'; float: right; }
     /* ═══════════════════════════════
        INDEX-SPECIFIC LAYOUT
        ═══════════════════════════════ */
@@ -1553,14 +1574,52 @@
         .follow-card { animation: none !important; }
     }
     </style>
-    <link href="css/home-v18.css?v=home18-r45" rel="stylesheet">
-    <link href="css/media-availability.css?v=@Model.StaticResourceVersion&amp;ui=8" rel="stylesheet">
-    <link href="css/home-stable-mobile.css?v=@Model.StaticResourceVersion&amp;ui=2.4-mobile-loading-r4" rel="stylesheet">
-    <link data-web1-v3 href="css/home-v3-hero.css?v=@Model.StaticResourceVersion&amp;ui=3.0-hero-r6" rel="stylesheet" media="(min-width: 769px)">
-    <link data-web1-v3 href="css/home-v3-hero-polish.css?v=@Model.StaticResourceVersion&amp;ui=3.2-hero-r26" rel="stylesheet" media="(min-width: 769px)">
-    <link data-web1-v3 href="css/home-v3-content.css?v=@Model.StaticResourceVersion&amp;ui=3.4-content-r18" rel="stylesheet" media="(min-width: 769px)">
-    <link data-web1-v3 href="css/page-morph-transition.css?v=@Model.StaticResourceVersion&amp;ui=3.2-route-r7" rel="stylesheet" media="(min-width: 769px)">
+    <script>if (window.Web1Edition === 'b') {
+Web1Assets.legacy('<link href="css/home-v18.css?v=home18-r45" rel="stylesheet">'
+        + '<link href="css/media-availability.css?v=@Model.StaticResourceVersion&amp;ui=8" rel="stylesheet">'
+        + '<link href="css/home-stable-mobile.css?v=@Model.StaticResourceVersion&amp;ui=2.4-mobile-loading-r4" rel="stylesheet">'
+        + '<link data-web1-v3 href="css/home-v3-hero.css?v=@Model.StaticResourceVersion&amp;ui=3.0-hero-r6" rel="stylesheet" media="(min-width: 769px)">'
+        + '<link data-web1-v3 href="css/home-v3-hero-polish.css?v=@Model.StaticResourceVersion&amp;ui=3.2-hero-r26" rel="stylesheet" media="(min-width: 769px)">'
+        + '<link data-web1-v3 href="css/home-v3-content.css?v=@Model.StaticResourceVersion&amp;ui=3.4-content-r18" rel="stylesheet" media="(min-width: 769px)">'
+        + '<link data-web1-v3 href="css/rhine-page-morph-transition.css?v=@Model.StaticResourceVersion&amp;ui=15704b11240a32" rel="stylesheet" media="(min-width: 769px)">');
+} else if (window.Web1Edition === 'a') {
+Web1Assets.legacy('<link href="css/home-v18.css?v=home18-r45" rel="stylesheet">'
+        + '<link href="css/media-availability.css?v=@Model.StaticResourceVersion&amp;ui=8" rel="stylesheet">'
+        + '<link href="css/home-stable-mobile.css?v=@Model.StaticResourceVersion&amp;ui=2.4-mobile-loading-r4" rel="stylesheet">'
+        + '<link data-web1-v3 href="css/home-v3-hero.css?v=@Model.StaticResourceVersion&amp;ui=3.0-hero-r6" rel="stylesheet" media="(min-width: 769px)">'
+        + '<link data-web1-v3 href="css/home-v3-hero-polish.css?v=@Model.StaticResourceVersion&amp;ui=3.2-hero-r26" rel="stylesheet" media="(min-width: 769px)">'
+        + '<link data-web1-v3 href="css/home-v3-content.css?v=@Model.StaticResourceVersion&amp;ui=3.4-content-r18" rel="stylesheet" media="(min-width: 769px)">'
+        + '<link data-web1-v3 href="css/page-morph-transition.css?v=@Model.StaticResourceVersion&amp;ui=3.2-route-r7" rel="stylesheet" media="(min-width: 769px)">');
+} else {
+Web1Assets.legacy('<link href="css/home-v18.css?v=home18-r45" rel="stylesheet">'
+        + '<link href="css/media-availability.css?v=@Model.StaticResourceVersion&amp;ui=8" rel="stylesheet">'
+        + '<link href="css/home-stable-mobile.css?v=@Model.StaticResourceVersion&amp;ui=2.4-mobile-loading-r4" rel="stylesheet">'
+        + '<link data-web1-v3 href="css/home-v3-hero.css?v=@Model.StaticResourceVersion&amp;ui=3.0-hero-r6" rel="stylesheet" media="(min-width: 769px)">'
+        + '<link data-web1-v3 href="css/home-v3-hero-polish.css?v=@Model.StaticResourceVersion&amp;ui=3.2-hero-r26" rel="stylesheet" media="(min-width: 769px)">'
+        + '<link data-web1-v3 href="css/home-v3-content.css?v=@Model.StaticResourceVersion&amp;ui=3.4-content-r18" rel="stylesheet" media="(min-width: 769px)">'
+        + '<link data-web1-v3 href="css/page-morph-transition.css?v=@Model.StaticResourceVersion&amp;ui=3.2-route-r7" rel="stylesheet" media="(min-width: 769px)">');
+}</script>
+
     <script>if (window.Web1UiVersion) window.Web1UiVersion.syncStyles();</script>
+    <script>Web1Assets.v4('<link data-web1-v4 href="css/v4/stage.css?v=@Model.StaticResourceVersion&amp;ui=v4-stage-r6" rel="stylesheet">'
+        + '<link data-web1-v4 rel="modulepreload" href="js/v4/stage-gl.js?v=@Model.StaticResourceVersion&amp;ui=v4-stage-r6">'
+        + '<script src="js/v4/boot.js?v=@Model.StaticResourceVersion&amp;ui=v4-boot-r2"><\/script>');</script><script>if (window.Web1Edition === 'b') {
+Web1Assets.legacy('<link rel="stylesheet" href="css/rhine-edition.css?ui=803234a5216f77"><script defer src="js/rhine-edition.js?ui=03810c6c7630b1"><\/script>');
+if (window.Web1UiVersion && Web1UiVersion.isV3Desktop()) {
+          document.documentElement.classList.add('rhine-start','rhine-gallery');
+          var pre=document.createElement('link');pre.rel='modulepreload';pre.href='js/rhine/world.js?ui=6730ee2661f970'; document.head.appendChild(pre);
+          var arm=pre.cloneNode(false);arm.href='js/rhine/transport.js?ui=46f02aa0d63869';document.head.appendChild(arm);
+        }
+}</script>
+
+<style>
+.rh .rh-keys{position:absolute;left:var(--h-pad);bottom:clamp(5px,1.6vh,24px);font-size:clamp(12px,.8vw,15px);letter-spacing:.03em;color:#b7cbcbd6;text-shadow:0 1px 4px #02090f;pointer-events:none;z-index:4}
+.rh[data-ready="0"] .rh-keys{visibility:hidden}
+@media(max-width:1000px){.rh .rh-keys{font-size:11px;letter-spacing:0}}
+</style>
+<script>if (window.Web1Edition === 'a') {
+Web1Assets.legacy('<link rel="stylesheet" href="css/studio-edition.css?ui=0c4beb0780c2d3"><script defer src="js/studio-edition.js?ui=3a9133cd1e587f"><\/script>');
+}</script>
 </head>
 <body class="idx-home">
 
@@ -1591,12 +1650,13 @@
             <a href="bangumi.html?nav=rating" class="idx-nav__page-link" title="查看番剧排行榜"><i class="fas fa-ranking-star" aria-hidden="true"></i><span>排行榜</span></a>
             <a href="filelist.html?type=nav&name=最近收录" class="idx-nav__page-link" title="查看最近收录"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i><span>最近收录</span></a>
             @If.ShowAdminTools
-            <a href="download.html" class="idx-nav__page-link idx-nav__page-link--utility" title="下载工具"><i class="fas fa-download" aria-hidden="true"></i><span>工具</span></a>
+<script>Web1UiVersion.markup(["<a href=\"download.html\" class=\"idx-nav__page-link idx-nav__page-link--utility\" title=\"下载工具\"><i class=\"fas fa-download\" aria-hidden=\"true\"></i><span>工具</span></a>", "<a href=\"download.html\" class=\"idx-nav__page-link idx-nav__page-link--utility\" title=\"下载任务管理\"><i class=\"fas fa-download\" aria-hidden=\"true\"></i><span>工具</span></a>"]);</script>
             @EndIf
         </div>
     </div>
 
     <div class="idx-nav__end">
+<script>Web1UiVersion.markup(["", "", "<button type=\"button\" id=\"rhHistory\" title=\"本机进度\" aria-label=\"本机进度\" aria-haspopup=\"dialog\" hidden>\n                    <svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9.3\"/><path d=\"M12 5.9v6.3l4.5 2.5\"/></svg>\n                </button>"]);</script>
         <button class="idx-nav__menu-btn" id="homeNavMenuBtn" type="button" aria-label="打开首页导航" aria-controls="homeNavLinks" aria-expanded="false">
             <i class="fas fa-bars" aria-hidden="true"></i>
         </button>
@@ -1610,6 +1670,9 @@
         @EndIf
         <button id="theme-toggle" type="button" class="theme-toggle" data-ui-version-toggle title="切换到稳定版">
             <i class="fas fa-clock-rotate-left" aria-hidden="true"></i><span>稳定版</span>
+        </button>
+        <button type="button" class="theme-toggle ui-version-toggle ui-version-toggle--v4" data-ui-version-set="v4" title="试用 V4 预览" aria-label="切换到 V4 预览">
+            <i class="fas fa-layer-group" aria-hidden="true"></i><span>V4</span>
         </button>
     </div>
 </nav>
@@ -1698,7 +1761,7 @@
                     <span aria-hidden="true">←</span>
                 </button>
                 <span class="hero3__rack-guide" aria-hidden="true">
-                    <span class="hero3__rack-control-copy"><b>循环浏览</b><small>SHIFT + SCROLL / ARROW KEYS</small></span>
+<script>Web1UiVersion.markup(["<span class=\"hero3__rack-control-copy\"><b>循环浏览</b><small>SHIFT + SCROLL / ARROW KEYS</small></span>", "<span class=\"hero3__rack-control-copy\"><b>点击中心盒开盒 · Enter 播放</b><small>方向键 / Shift + 滚轮切换</small></span>"]);</script>
                 </span>
                 <button class="hero3__rack-step hero3__rack-step--next" id="hero3RackNext" type="button" aria-label="下一张唱片盒">
                     <span aria-hidden="true">→</span>
@@ -1818,9 +1881,9 @@
                 <h2 class="sec-hd__title">继续观看</h2>
                 <p class="sec-hd__summary"><span id="cwCount">0</span> 部正在观看，进度保留在这里</p>
             </div>
-            <a href="bangumi.html?nav=lastplay" class="sec-hd__more">
+<script>Web1UiVersion.markup(["<a href=\"bangumi.html?nav=lastplay\" class=\"sec-hd__more\">", "<div class=\"ed-history-links\"><a href=\"bangumi.html?nav=lastplay\" class=\"sec-hd__more\">"]);</script>
                 查看全部 <i class="fas fa-chevron-right"></i>
-            </a>
+<script>Web1UiVersion.markup(["</a>", "</a></div>"]);</script>
         </div>
         <div class="continue-row" id="cwGrid"></div>
     </div>
@@ -2087,7 +2150,7 @@
     @EndIf
 
     @If.ShowAdminTools
-    <div class="idx-section">
+<script>Web1UiVersion.markup(["<div class=\"idx-section\">", "<div id=\"edTools\" class=\"idx-section\">"]);</script>
         <div class="sec-hd"><span class="sec-hd__title">工具</span></div>
         <div class="tool-list">
             <a href="download.html" class="tool-item">
@@ -2150,19 +2213,48 @@
     <p>@Model.ServerInfo</p>
 </footer>
 
-<script src="js/jquery-3.7.1.min.js"></script>
+<script>Web1Assets.legacy('<script src="js/jquery-3.7.1.min.js"><\/script>');</script>
 <script src="js/media-calendar.js?v=@Model.StaticResourceVersion&amp;ui=9-airing-unified"></script>
 <script src="js/media-availability.js?v=@Model.StaticResourceVersion&amp;ui=9"></script>
 <script src="js/recent-play-refresh.js?v=@Model.StaticResourceVersion&amp;ui=3.4-recent-r5"></script>
-<script src="js/bootstrap.bundle-5.3.3.min.js"></script>
-<script src="js/lazysizes-5.3.1.min.js"></script>
-<script src="js/gsap.min.js"></script>
-<script src="js/page-morph-transition.js?v=@Model.StaticResourceVersion&amp;ui=3.2-route-r7"></script>
-<script src="js/home-v3-hero.js?v=@Model.StaticResourceVersion&amp;ui=3.2-hero-r31"></script>
-<script src="js/home-v3-content.js?v=@Model.StaticResourceVersion&amp;ui=3.0-content-r7"></script>
-<script src="js/home-stable-mobile.js?v=@Model.StaticResourceVersion&amp;ui=2.4-stable-r3"></script>
+<script>if (window.Web1Edition === 'b') {
+Web1Assets.legacy('<script src="js/gsap.min.js"><\/script>'
+    + '<script src="js/rhine-page-morph-transition.js?v=@Model.StaticResourceVersion&amp;ui=26729134f7171d"><\/script>');
+} else if (window.Web1Edition === 'a') {
+Web1Assets.legacy('<script src="js/gsap.min.js"><\/script>'
+    + '<script src="js/studio-page-morph-transition.js?v=@Model.StaticResourceVersion&amp;ui=b77c5d55dd7f46"><\/script>');
+} else {
+Web1Assets.legacy('<script src="js/gsap.min.js"><\/script>'
+    + '<script src="js/page-morph-transition.js?v=@Model.StaticResourceVersion&amp;ui=3.2-route-r7"><\/script>');
+}</script>
+
+<script src="js/hero-artwork.js?v=@Model.StaticResourceVersion&amp;ui=20261112-r1"></script>
+<script>if (window.Web1Edition === 'b') {
+if(window.Web1UiVersion?.isV3Desktop())document.write('<link rel="stylesheet" href="css/rhine-wall.css?ui=ca28a12e7806ae"><link rel="stylesheet" href="css/rhine-browse.css?ui=41ad13e852859a"><script defer src="js/vendor/pinyin-pro-3.18.2.js?ui=c0aec897ada82e"><\/script><script defer src="js/rhine/wall-layout.js?ui=cca28a26cc466c"><\/script><script defer src="js/rhine/wall-viewport.js?ui=1dd6de81804c40"><\/script><script defer src="js/rhine/browse.js?ui=af74281250a617"><\/script>');
+Web1Assets.legacy('<script src="js/rhine/optics.js?ui=881a2170b682dc"><\/script>'
+        + '<script data-room="js/rhine/room.json?ui=44619f623d9433" src="js/rhine/hero.js?ui=81e312f8d839a4"><\/script>'
+        + '<script src="js/rhine-home-v3-hero.js?v=@Model.StaticResourceVersion&amp;ui=0e845fef2c1bc4"><\/script>'
+    + '<script src="js/dual-home-v3-content.js?v=@Model.StaticResourceVersion&amp;ui=895b31674f3210"><\/script>'
+    + '<script src="js/home-stable-mobile.js?v=@Model.StaticResourceVersion&amp;ui=2.4-stable-r4-artwork"><\/script>');
+} else if (window.Web1Edition === 'a') {
+Web1Assets.legacy('<script src="js/studio-home-v3-hero.js?v=@Model.StaticResourceVersion&amp;ui=9ab97fc694386e"><\/script>'
+    + '<script src="js/dual-home-v3-content.js?v=@Model.StaticResourceVersion&amp;ui=895b31674f3210"><\/script>'
+    + '<script src="js/home-stable-mobile.js?v=@Model.StaticResourceVersion&amp;ui=2.4-stable-r4-artwork"><\/script>');
+} else {
+Web1Assets.legacy('<script src="js/home-v3-hero.js?v=@Model.StaticResourceVersion&amp;ui=3.2-hero-r32-artwork"><\/script>'
+    + '<script src="js/home-v3-content.js?v=@Model.StaticResourceVersion&amp;ui=3.0-content-r7"><\/script>'
+    + '<script src="js/home-stable-mobile.js?v=@Model.StaticResourceVersion&amp;ui=2.4-stable-r4-artwork"><\/script>');
+}</script>
+
+<script>Web1Assets.v4('<script src="js/v4/stage-motion.js?v=@Model.StaticResourceVersion&amp;ui=v4-stage-r6"><\/script>'
+    + '<script src="js/v4/stage-data.js?v=@Model.StaticResourceVersion&amp;ui=v4-stage-r6"><\/script>'
+    + '<script src="js/v4/stage.js?v=@Model.StaticResourceVersion&amp;ui=dual-1857-r1"><\/script>');</script>
 <script>
-$(function () {
+if (window.Web1Edition) {
+window.Web1PageValues = { UserName: "@Model.UserName" };
+document.write((window.Web1Edition === 'b' ? '<script src="js/rhine-index-page.js?ui=75c1f3857aa2a4"><\/script>' : '<script src="js/studio-index-page.js?ui=9ddbbc02cf8f5c"><\/script>'));
+} else {
+(window.Web1UiVersion && window.Web1UiVersion.isV4Desktop() ? function () {} : $)(function () {
     var bangumiListApi = null;
     var bangumiDetailsApiTemplate = null;
     var bangumiMapById = {};
@@ -2175,9 +2267,12 @@ $(function () {
     var resizeTimer = null;
     var heroArtworkRequestId = 0;
     var HERO_ART_CACHE_PREFIX = 'dandanplay.hero-art.v5.';
-    var HERO_ART_CACHE_OK_TTL = 30 * 24 * 60 * 60 * 1000;
+    var HERO_ART_CACHE_OK_TTL = 1 * 24 * 60 * 60 * 1000;
     var HERO_ART_CACHE_COVER_ONLY_TTL = 30 * 60 * 1000;
-    var HERO_ART_CACHE_MISS_TTL = 6 * 60 * 60 * 1000;
+    var HERO_ART_CACHE_MISS_TTL = 15 * 60 * 1000;
+    var heroArtworkJobs = {};
+    var heroArtworkInspections = {};
+    var heroJikanArtworkRequest = null;
     var HERO_DESCRIPTION_CACHE_PREFIX = 'dandanplay.hero-description.v1.';
     var HERO_DESCRIPTION_CACHE_OK_TTL = 30 * 24 * 60 * 60 * 1000;
     var HERO_DESCRIPTION_CACHE_MISS_TTL = 6 * 60 * 60 * 1000;
@@ -2341,6 +2436,10 @@ $(function () {
     function requestHeroCandidateSwitch() {
         if (heroArtworkSwitching || heroArtworkCandidates.length < 2) return;
         var requestId = ++heroArtworkSwitchRequest;
+        var ownerId = currentHeroAnimeId;
+        var state = getHero3SessionArtwork(bangumiMapById[ownerId] || { AnimeId: ownerId });
+        state.manual = true; // Take ownership before waiting for the requested image.
+        state.revision += 1;
         heroArtworkSwitching = true;
         updateHeroModeButton();
 
@@ -2354,13 +2453,22 @@ $(function () {
             var candidate = heroArtworkCandidates[index];
             inspectHeroCandidate(candidate).then(function (loadedCandidate) {
                 if (requestId !== heroArtworkSwitchRequest) return;
+                index = heroArtworkCandidates.findIndex(function (entry) { return entry.url === candidate.url; });
+                if (index < 0) return finishHeroCandidateSwitch(requestId);
                 heroArtworkCandidates[index] = loadedCandidate;
                 heroArtworkIndex = index;
-                applyHeroCandidate(loadedCandidate);
+                loadedCandidate.kind = HeroArtwork.kind(loadedCandidate);
+                if (loadedCandidate.kind === 'poster' || !window.DandanHero3) state.poster = loadedCandidate;
+                state.wide = loadedCandidate;
+                state.candidates = HeroArtwork.merge(state.candidates, [loadedCandidate]);
+                var choice = { poster: state.poster, backdrop: state.wide };
+                HeroArtwork.saveChoice(null, ownerId, choice);
+                commitHeroArtwork(ownerId, state);
                 finishHeroCandidateSwitch(requestId);
             }).catch(function () {
                 if (requestId !== heroArtworkSwitchRequest) return;
-                heroArtworkCandidates.splice(index, 1);
+                index = heroArtworkCandidates.findIndex(function (entry) { return entry.url === candidate.url; });
+                if (index >= 0) heroArtworkCandidates.splice(index, 1);
                 if (index < heroArtworkIndex) heroArtworkIndex -= 1;
                 if (heroArtworkIndex >= heroArtworkCandidates.length) heroArtworkIndex = 0;
                 if (heroArtworkCandidates.length < 2) {
@@ -3316,8 +3424,8 @@ $(function () {
             .slice(0, 4);
     }
 
-    function fetchJsonWithTimeout(url, options, timeout) {
-        var controller = new AbortController();
+    function fetchJsonWithTimeout(url, options, timeout, controller) {
+        controller = controller || new AbortController();
         var timer = window.setTimeout(function () { controller.abort(); }, timeout || 6500);
         var requestOptions = $.extend({}, options || {}, { signal: controller.signal });
         return fetch(url, requestOptions).then(function (response) {
@@ -3553,10 +3661,10 @@ $(function () {
         });
     }
 
-    function resolveJikanArtwork(subject, bangumi) {
+    function resolveJikanArtwork(subject, bangumi, controller) {
         var term = (buildAniListSearchTerms(subject)[0] || subject.name || bangumi.Title).trim();
         var url = 'https://api.jikan.moe/v4/anime?q=' + encodeURIComponent(term) + '&limit=8&sfw=true';
-        return fetchJsonWithTimeout(url, { headers: { Accept: 'application/json' } }, 7000).then(function (payload) {
+        return fetchJsonWithTimeout(url, { headers: { Accept: 'application/json' } }, 7000, controller).then(function (payload) {
             var ranked = (payload.data || []).map(function (entry) {
                 var titles = (entry.titles || []).map(function (title) { return title.title; });
                 titles.push(entry.title, entry.title_english, entry.title_japanese);
@@ -3585,10 +3693,7 @@ $(function () {
             var ttl = value.status === 'miss'
                 ? HERO_ART_CACHE_MISS_TTL
                 : (value.status === 'cover-only' ? HERO_ART_CACHE_COVER_ONLY_TTL : HERO_ART_CACHE_OK_TTL);
-            if (Date.now() - value.savedAt > ttl) {
-                localStorage.removeItem(getHeroArtworkCacheKey(bangumi));
-                return null;
-            }
+            value.stale = value.policy !== 2 || Date.now() - value.savedAt > ttl;
             return value;
         } catch (error) {
             return null;
@@ -3597,7 +3702,7 @@ $(function () {
 
     function writeHeroArtworkCache(bangumi, artwork) {
         try {
-            localStorage.setItem(getHeroArtworkCacheKey(bangumi), JSON.stringify($.extend({ savedAt: Date.now() }, artwork)));
+            localStorage.setItem(getHeroArtworkCacheKey(bangumi), JSON.stringify($.extend({ savedAt: Date.now(), policy: 2 }, artwork)));
         } catch (error) {
             // Storage may be disabled; artwork still works for the current page view.
         }
@@ -3636,7 +3741,7 @@ $(function () {
     }
 
     function resolveInitialHeroCover(coverUrl) {
-        var candidates = getHeroCoverUpgradeCandidates(coverUrl);
+        var candidates = [{ url: coverUrl, role: 'poster', source: 'dandanplay', sourceLabel: '本地' }].concat(getHeroCoverUpgradeCandidates(coverUrl));
         function inspectAt(index) {
             if (index >= candidates.length) return Promise.reject(new Error('No usable local cover'));
             return inspectHeroCandidate(candidates[index]).catch(function () {
@@ -3646,53 +3751,114 @@ $(function () {
         return inspectAt(0);
     }
 
-    function resolveHeroArtwork(bangumi) {
-        var cached = readHeroArtworkCache(bangumi);
-        if (cached && cached.status !== 'miss' && Array.isArray(cached.candidates)) {
-            return rankHeroCandidates(cached.candidates);
+    function resolveHeroArtwork(bangumi, firstCover) {
+        var key = String(bangumi.AnimeId);
+        var runId = homeLoadRun;
+        var job = heroArtworkJobs[key];
+
+        function publish(candidate) {
+            function commit() {
+                if (runId === homeLoadRun) acceptHeroArtwork(bangumi, [candidate]);
+            }
+            if (firstCover) firstCover.then(commit);
+            else commit();
         }
-        return resolveBangumiSubject(bangumi.Title)
-            .then(function (subject) {
-                var candidates = getHeroCoverUpgradeCandidates(bangumi.Cover);
-                if (subject.images && subject.images.large) {
-                    candidates.push({ url: subject.images.large, source: 'bangumi', sourceLabel: 'Bangumi', role: 'poster' });
-                }
-                return Promise.allSettled([
-                    resolveAniListArtwork(subject, bangumi),
-                    resolveKitsuArtwork(subject, bangumi),
-                    resolveJikanArtwork(subject, bangumi)
-                ]).then(function (results) {
-                    var aniList = results[0].status === 'fulfilled' ? results[0].value : null;
-                    if (aniList && aniList.banner) candidates.push({ url: aniList.banner, source: 'anilist', sourceLabel: 'AniList', role: 'banner' });
-                    if (aniList && aniList.cover) candidates.push({ url: aniList.cover, source: 'anilist', sourceLabel: 'AniList', role: 'poster' });
-                    if (results[1].status === 'fulfilled') candidates = candidates.concat(results[1].value || []);
-                    if (results[2].status === 'fulfilled') candidates = candidates.concat(results[2].value || []);
-                    var seen = {};
-                    candidates = candidates.filter(function (candidate) {
-                        if (!candidate.url || seen[candidate.url]) return false;
-                        seen[candidate.url] = true;
-                        return true;
+
+        function inspect(candidates) {
+            return rankHeroCandidates(candidates, publish);
+        }
+
+        if (!job || job.runId !== runId) {
+            job = heroArtworkJobs[key] = { runId: runId };
+            var cached = readHeroArtworkCache(bangumi);
+            var cachedCandidates = cached && Array.isArray(cached.candidates) ? cached.candidates : [];
+            var cacheReady = inspect(cachedCandidates);
+            job.primary = cacheReady;
+
+            if (!cached || cached.stale) {
+                var localReady = inspect(getHeroCoverUpgradeCandidates(bangumi.Cover));
+                var providersReady = resolveBangumiSubject(bangumi.Title).then(function (subject) {
+                    if (runId !== homeLoadRun) return [];
+                    job.subject = subject;
+                    var cover = subject.images && subject.images.large;
+                    return Promise.allSettled([
+                        inspect(cover ? [{ url: cover, source: 'bangumi', sourceLabel: 'Bangumi', role: 'poster' }] : []),
+                        resolveAniListArtwork(subject, bangumi).then(function (aniList) {
+                            var candidates = [];
+                            if (aniList && aniList.banner) candidates.push({ url: aniList.banner, source: 'anilist', sourceLabel: 'AniList', role: 'banner' });
+                            if (aniList && aniList.cover) candidates.push({ url: aniList.cover, source: 'anilist', sourceLabel: 'AniList', role: 'poster' });
+                            return inspect(candidates);
+                        }),
+                        resolveKitsuArtwork(subject, bangumi).then(inspect)
+                    ]).then(function (results) {
+                        return results.reduce(function (candidates, result) {
+                            return result.status === 'fulfilled' ? HeroArtwork.merge(candidates, result.value) : candidates;
+                        }, []);
                     });
-                    return rankHeroCandidates(candidates).then(function (ranked) {
-                        var hasWideArtwork = ranked.some(function (candidate) { return candidate.kind === 'wide'; });
-                        writeHeroArtworkCache(bangumi, {
-                            status: hasWideArtwork ? 'ok' : (ranked.length ? 'cover-only' : 'miss'),
-                            candidates: ranked
-                        });
-                        return ranked;
-                    });
+                }).catch(function () { return []; });
+
+                job.primary = Promise.all([cacheReady, localReady, providersReady]).then(function (groups) {
+                    return saveHeroArtworkCandidates(bangumi, groups, job.subject, runId);
                 });
-            })
-            .catch(function () {
-                var fallback = getHeroCoverUpgradeCandidates(bangumi.Cover);
-                writeHeroArtworkCache(bangumi, { status: fallback.length ? 'cover-only' : 'miss', candidates: fallback });
-                return rankHeroCandidates(fallback);
+            }
+        }
+
+        // The rack preloads nearby artwork using primary only. A slow fallback
+        // occupies neither a preload slot nor the path that displays a decoded cover.
+        if (String(currentHeroAnimeId) === key && !job.fallback) {
+            job.fallback = job.primary.then(function (candidates) {
+                if (runId !== homeLoadRun || document.hidden || String(currentHeroAnimeId) !== key) {
+                    job.fallback = null;
+                    return;
+                }
+                var poster = HeroArtwork.best(candidates, 'poster');
+                if (!job.subject || (poster && poster.width >= 600 && poster.height >= 800)) return;
+
+                cancelHeroJikanArtwork();
+                var request = heroJikanArtworkRequest = { key: key, job: job, controller: new AbortController() };
+                return resolveJikanArtwork(job.subject, bangumi, request.controller).then(function (extra) {
+                    if (request.controller.signal.aborted) return;
+                    return rankHeroCandidates(extra, function (candidate) {
+                        if (!request.controller.signal.aborted) publish(candidate);
+                    }).then(function (ranked) {
+                        if (!request.controller.signal.aborted && ranked.length) {
+                            saveHeroArtworkCandidates(bangumi, [candidates, ranked], job.subject, runId);
+                        }
+                    });
+                }).catch(function () {}).finally(function () {
+                    if (heroJikanArtworkRequest === request) heroJikanArtworkRequest = null;
+                });
             });
+        }
+        return job.primary;
+    }
+
+    function saveHeroArtworkCandidates(bangumi, groups, subject, runId) {
+        var ranked = groups.reduce(HeroArtwork.merge, []).sort(function (a, b) {
+            return b.qualityScore - a.qualityScore;
+        });
+        if (runId === homeLoadRun) {
+            var hasWide = ranked.some(function (candidate) { return candidate.kind === 'wide'; });
+            var status = !subject || !ranked.length ? 'miss' : (hasWide ? 'ok' : 'cover-only');
+            writeHeroArtworkCache(bangumi, { status: status, candidates: ranked });
+        }
+        return ranked;
+    }
+
+    function cancelHeroJikanArtwork() {
+        if (!heroJikanArtworkRequest) return;
+        var request = heroJikanArtworkRequest;
+        heroJikanArtworkRequest = null;
+        request.job.fallback = null;
+        request.controller.abort();
     }
 
     function inspectHeroCandidate(candidate) {
         if (!candidate || !candidate.url) return Promise.reject(new Error('Missing artwork URL'));
-        return new Promise(function (resolve, reject) {
+        if (heroArtworkInspections[candidate.url]) {
+            return heroArtworkInspections[candidate.url].then(function (loaded) { return $.extend({}, candidate, loaded); });
+        }
+        var inspection = new Promise(function (resolve, reject) {
             var image = new Image();
             var settled = false;
             var decoding = false;
@@ -3735,25 +3901,15 @@ $(function () {
             image.src = candidate.url;
             if (image && image.complete && image.naturalWidth) image.onload();
         });
+        heroArtworkInspections[candidate.url] = inspection;
+        return inspection;
     }
 
     function scoreHeroCandidate(candidate) {
-        var mobile = window.matchMedia('(max-width: 768px)').matches;
-        var width = Number(candidate.width || 0);
-        var height = Number(candidate.height || 0);
-        var ratio = height > 0 ? width / height : (candidate.role === 'banner' ? 1.78 : 0.68);
-        var targetRatio = mobile ? 0.68 : Math.max(1.45, Math.min(2.05, window.innerWidth / Math.max(window.innerHeight, 1)));
-        var targetWidth = mobile ? window.innerWidth : window.innerWidth * 0.72;
-        var targetHeight = mobile ? window.innerHeight * 0.69 : window.innerHeight - 64;
-        var ratioPenalty = Math.abs(Math.log(Math.max(ratio, 0.1) / targetRatio)) * (mobile ? 82 : 110);
-        var pixelScore = Math.log2(Math.max(width * height, 90000) / 90000) * 18;
-        var upscalePenalty = Math.max(0, targetWidth - width) / Math.max(targetWidth, 1) * 45 +
-            Math.max(0, targetHeight - height) / Math.max(targetHeight, 1) * 32;
-        var sourceBonus = { anilist: 9, kitsu: 8, jikan: 5, 'dandanplay-cover': 4, bangumi: 3, dandanplay: 0 }[candidate.source] || 0;
-        return pixelScore + sourceBonus - ratioPenalty - upscalePenalty;
+        return HeroArtwork.score(candidate, window.DandanHero3 ? 'backdrop' : 'poster');
     }
 
-    function rankHeroCandidates(candidates) {
+    function rankHeroCandidates(candidates, onCandidate) {
         var seen = {};
         var uniqueCandidates = (candidates || []).filter(function (candidate) {
             var key = candidate && candidate.url ? String(candidate.url).trim() : '';
@@ -3762,68 +3918,82 @@ $(function () {
             return true;
         });
         var tasks = uniqueCandidates.map(function (candidate) {
-            if (candidate.width && candidate.height) return Promise.resolve(candidate);
-            return inspectHeroCandidate(candidate);
+            return inspectHeroCandidate(candidate).then(function (loaded) {
+                loaded.kind = HeroArtwork.kind(loaded);
+                loaded.qualityScore = scoreHeroCandidate(loaded);
+                if (onCandidate) onCandidate(loaded);
+                return loaded;
+            });
         });
         return Promise.allSettled(tasks).then(function (results) {
             return results.filter(function (result) { return result.status === 'fulfilled'; })
-                .map(function (result) {
-                    var candidate = result.value;
-                    candidate.kind = candidate.width / Math.max(candidate.height, 1) >= 1.2 ? 'wide' : 'poster';
-                    candidate.qualityScore = scoreHeroCandidate(candidate);
-                    return candidate;
-                })
+                .map(function (result) { return result.value; })
                 .sort(function (a, b) { return b.qualityScore - a.qualityScore; });
         });
     }
 
-    function applyHeroCandidate(candidate) {
+    function applyHeroCandidate(candidate, poster) {
         if (!candidate || !candidate.url) return;
-        currentHeroArtwork = candidate;
-        var escapedUrl = candidate.url.replace(/"/g, '%22');
-        $('#heroBg').css('background-image', 'url("' + escapedUrl + '")');
+        currentHeroArtwork = window.DandanHero3 ? candidate : (poster || candidate);
+        $('#heroBg').css('background-image', 'url("' + candidate.url.replace(/"/g, '%22') + '")');
+        var cover = poster || candidate;
         var $image = $('#heroCover img');
-        if (!$image.length) {
-            $image = $('<img>').attr({ alt: $('#heroTitle').text(), decoding: 'async' }).appendTo('#heroCover');
-        }
-        if ($image.attr('src') !== candidate.url) $image.attr('src', candidate.url);
-        $('#heroBanner')
-            .attr('data-art-source', candidate.source || 'dandanplay')
-            .attr('data-art-kind', candidate.kind || 'poster');
-        $('#heroArtSource').text(candidate.sourceLabel || candidate.source || '本地');
+        if (!$image.length) $image = $('<img>').attr({ alt: $('#heroTitle').text(), decoding: 'async' }).appendTo('#heroCover');
+        if ($image.attr('src') !== cover.url) $image.attr('src', cover.url);
+        $('#heroBanner').attr('data-art-source', cover.source || 'dandanplay').attr('data-art-kind', cover.kind || 'poster');
+        $('#heroArtSource').text(currentHeroArtwork.sourceLabel || currentHeroArtwork.source || '本地');
+        heroArtworkIndex = Math.max(0, heroArtworkCandidates.findIndex(function (item) { return item.url === currentHeroArtwork.url; }));
         updateHeroModeButton();
-        if (window.DandanHero3 && currentHeroAnimeId) {
-            DandanHero3.updateArtwork(currentHeroAnimeId, candidate.url, candidate.kind === 'wide' ? 'wide' : 'poster-backdrop');
-        }
     }
 
     function setHeroCandidates(candidates) {
-        var seen = {};
-        heroArtworkCandidates = (candidates || []).filter(function (candidate) {
-            var key = candidate && candidate.url ? String(candidate.url).trim() : '';
-            if (!key || seen[key]) return false;
-            seen[key] = true;
-            return true;
-        });
-        heroArtworkSwitchRequest += 1;
-        heroArtworkSwitching = false;
-        heroArtworkIndex = 0;
-        syncHero3ArtworkCandidates(currentHeroAnimeId, heroArtworkCandidates);
-        if (heroArtworkCandidates.length) applyHeroCandidate(heroArtworkCandidates[0]);
-        else updateHeroModeButton();
+        heroArtworkCandidates = HeroArtwork.merge([], candidates);
+        updateHeroModeButton();
     }
 
     function appendHeroCandidates(candidates) {
-        var seen = {};
-        heroArtworkCandidates.forEach(function (candidate) { seen[candidate.url] = true; });
-        (candidates || []).forEach(function (candidate) {
-            if (!candidate || !candidate.url || seen[candidate.url]) return;
-            seen[candidate.url] = true;
-            heroArtworkCandidates.push(candidate);
-        });
-        // New choices are available to the existing switch button. The user,
-        // rather than a late search response, decides when the picture changes.
+        heroArtworkCandidates = HeroArtwork.merge(heroArtworkCandidates, candidates);
+        heroArtworkCandidates.sort(function (a, b) { return scoreHeroCandidate(b) - scoreHeroCandidate(a); });
+        if (currentHeroArtwork) heroArtworkIndex = Math.max(0, heroArtworkCandidates.findIndex(function (c) { return c.url === currentHeroArtwork.url; }));
         updateHeroModeButton();
+    }
+
+    function commitHeroArtwork(id, state) {
+        if (window.DandanHero3) {
+            if (state.poster) DandanHero3.updateArtwork(id, state.poster.url, 'poster');
+            if (state.wide) DandanHero3.updateArtwork(id, state.wide.url, state.wide.kind === 'wide' ? 'wide' : 'poster-backdrop');
+        }
+        if (String(id) !== String(currentHeroAnimeId)) return;
+        appendHeroCandidates(state.candidates);
+        applyHeroCandidate(state.wide || state.poster, state.poster);
+    }
+
+    function acceptHeroArtwork(item, candidates) {
+        var state = getHero3SessionArtwork(item);
+        state.candidates = HeroArtwork.merge(state.candidates, candidates);
+        if (String(item.AnimeId) === String(currentHeroAnimeId)) appendHeroCandidates(candidates);
+        if (state.manual) return;
+        var poster = HeroArtwork.best(candidates, 'poster', state.poster);
+        var backdrop = HeroArtwork.best(candidates, 'backdrop', state.wide);
+        if (poster === state.poster && backdrop === state.wide) return;
+        state.poster = poster;
+        state.wide = backdrop;
+        commitHeroArtwork(String(item.AnimeId), state);
+    }
+
+    function restoreHeroArtworkChoice(item) {
+        var state = getHero3SessionArtwork(item);
+        if (!state.choice || state.restoreStarted) return;
+        state.restoreStarted = true;
+        var revision = state.revision, runId = homeLoadRun;
+        var choice = state.choice;
+        Promise.allSettled([inspectHeroCandidate(choice.poster || choice.backdrop), inspectHeroCandidate(choice.backdrop)]).then(function (results) {
+            if (state.revision !== revision || runId !== homeLoadRun) return;
+            if (results[0].status === 'fulfilled') state.poster = results[0].value;
+            if (results[1].status === 'fulfilled') state.wide = results[1].value;
+            state.candidates = HeroArtwork.merge(state.candidates, [state.poster, state.wide]);
+            commitHeroArtwork(String(item.AnimeId), state);
+        });
     }
 
     /* ── 渲染 Hero ── */
@@ -3836,6 +4006,7 @@ $(function () {
     function renderHero(b, renderOptions) {
         renderOptions = renderOptions || {};
         var artworkRequestId = ++heroArtworkRequestId;
+        if (heroJikanArtworkRequest && heroJikanArtworkRequest.key !== String(b.AnimeId)) cancelHeroJikanArtwork();
         applyHeroDescription(null, artworkRequestId);
         $('#heroCover').empty();
         currentHeroArtwork = null;
@@ -3844,12 +4015,19 @@ $(function () {
         heroArtworkCandidates = [];
         heroArtworkIndex = 0;
         updateHeroModeButton();
+        var firstCover = null;
         if (b.Cover && !renderOptions.fromHero3 && !window.DandanHero3) {
-            resolveInitialHeroCover(b.Cover)
+            firstCover = resolveInitialHeroCover(b.Cover)
                 .then(function (candidate) {
-                    if (artworkRequestId !== heroArtworkRequestId || heroArtworkCandidates.length) return;
-                    candidate.kind = candidate.width / Math.max(candidate.height, 1) >= 1.2 ? 'wide' : 'poster';
-                    applyHeroCandidate(candidate);
+                    if (artworkRequestId !== heroArtworkRequestId) return;
+                    candidate.kind = HeroArtwork.kind(candidate);
+                    var state = getHero3SessionArtwork(b);
+                    if (!state.poster || state.poster.url === b.Cover) {
+                        state.poster = candidate;
+                        if (!state.wide || state.wide.url === b.Cover) state.wide = candidate;
+                        commitHeroArtwork(String(b.AnimeId), state);
+                    }
+                    restoreHeroArtworkChoice(b);
                 }).catch(function () {});
         }
         // 徽章
@@ -3901,48 +4079,27 @@ $(function () {
         if (!window.DandanHero3 || renderOptions.fromHero3) {
             afterHeroEntry(function () {
                 if (artworkRequestId !== heroArtworkRequestId) return;
-                resolveHeroArtwork(b).then(function (candidates) {
-                    if (!candidates || !candidates.length || artworkRequestId !== heroArtworkRequestId) return;
-                    if (!window.DandanHero3 && currentHeroArtwork) {
-                        // The first decoded cover owns this selection. Later
-                        // artwork becomes an explicit choice, not a late swap.
-                        appendHeroCandidates([currentHeroArtwork].concat(candidates));
-                    } else setHeroCandidates(candidates);
+                var state = getHero3SessionArtwork(b);
+                if (window.DandanHero3) commitHeroArtwork(String(b.AnimeId), state);
+                restoreHeroArtworkChoice(b);
+                var candidatesReady = resolveHeroArtwork(b, firstCover);
+                Promise.all([firstCover, candidatesReady]).then(function (results) {
+                    if (artworkRequestId !== heroArtworkRequestId) return;
+                    acceptHeroArtwork(b, results[1]);
                 });
             });
         }
         if (!renderOptions.fromHero3) syncHero3(b, false);
     }
 
-    function syncHero3ArtworkCandidates(animeId, candidates) {
-        if (!window.DandanHero3 || !animeId || !Array.isArray(candidates)) return;
-        var poster = candidates.find(function (candidate) { return candidate.kind !== 'wide'; });
-        var wide = candidates.find(function (candidate) { return candidate.kind === 'wide'; });
-        if (poster) DandanHero3.updateArtwork(String(animeId), poster.url, 'poster');
-        if (wide) DandanHero3.updateArtwork(String(animeId), wide.url, 'wide');
-        else if (poster) DandanHero3.updateArtwork(String(animeId), poster.url, 'poster-backdrop');
-    }
-
     function getHero3SessionArtwork(item) {
         var key = String(item.AnimeId || item.Title || '');
         if (hero3ArtworkSnapshot[key]) return hero3ArtworkSnapshot[key];
-        var cachedArtwork = readHeroArtworkCache(item);
-        // A cache entry with measured dimensions has already survived image
-        // loading. Discovery and inspection of alternatives are not an entry gate.
-        var candidates = cachedArtwork && Array.isArray(cachedArtwork.candidates)
-            ? cachedArtwork.candidates.filter(function (candidate) { return candidate.url && candidate.width && candidate.height; }).slice()
-            : [];
-        var poster = candidates.find(function (candidate) { return candidate.kind !== 'wide'; });
-        var wide = candidates.find(function (candidate) { return candidate.kind === 'wide'; });
-        if (!poster && (item.PosterLarge || item.Cover)) {
-            poster = { url: item.PosterLarge || item.Cover, kind: 'poster', role: 'poster', source: 'dandanplay', sourceLabel: '本地' };
-            candidates.push(poster);
-        }
-        if (!wide && item.HeroArtwork) {
-            wide = { url: item.HeroArtwork, kind: 'wide', role: 'banner', source: 'dandanplay', sourceLabel: '本地' };
-            candidates.unshift(wide);
-        }
-        return hero3ArtworkSnapshot[key] = { candidates: candidates, poster: poster, wide: wide };
+        var poster = item.Cover || item.PosterLarge;
+        poster = poster ? { url: poster, kind: 'poster', role: 'poster', source: 'dandanplay', sourceLabel: '本地' } : null;
+        var choice = HeroArtwork.readChoice(null, key);
+        return hero3ArtworkSnapshot[key] = { candidates: poster ? [poster] : [], poster: poster, wide: poster,
+            choice: choice, manual: Boolean(choice), revision: 0 };
     }
 
     function enrichHero3Item(item) {
@@ -3950,7 +4107,8 @@ $(function () {
         var artwork = getHero3SessionArtwork(item);
         var cachedDescription = readHeroDescriptionCache(item);
         if (artwork.poster) enriched.PosterLarge = artwork.poster.url;
-        if (artwork.wide) enriched.HeroArtwork = artwork.wide.url;
+        if (artwork.wide && artwork.wide.kind === 'wide') enriched.HeroArtwork = artwork.wide.url;
+        else delete enriched.HeroArtwork;
         if (cachedDescription && cachedDescription.text) enriched.HeroSynopsis = cachedDescription.text;
         return enriched;
     }
@@ -4006,11 +4164,9 @@ $(function () {
             if (runId !== homeLoadRun || document.hidden) return Promise.resolve();
             var item = targets[cursor++];
             if (!item) return Promise.resolve();
-            // Discovery cannot replace the composition that just unfolded.
+            restoreHeroArtworkChoice(item);
             return resolveHeroArtwork(item).then(function (candidates) {
-                if (runId === homeLoadRun && String(item.AnimeId) === currentHeroAnimeId) {
-                    appendHeroCandidates(candidates);
-                }
+                if (runId === homeLoadRun) acceptHeroArtwork(item, candidates);
             }).catch(function () {}).then(next);
         }
         return Promise.all([next(), next()]);
@@ -4069,7 +4225,11 @@ $(function () {
 
         setHero3Status('loading', '正在准备完整画面', '封面与背景准备完成后，唱片架将完整入场。');
         var initialComposition = !DandanHero3.debugState().itemCount;
-        if (initialComposition) setHeroCandidates(getHero3SessionArtwork(activeItem).candidates);
+        if (initialComposition) {
+            var initialArtwork = getHero3SessionArtwork(activeItem);
+            setHeroCandidates(initialArtwork.candidates);
+            applyHeroCandidate(initialArtwork.wide || initialArtwork.poster, initialArtwork.poster);
+        }
         // The existing decode gate still waits for every image actually used
         // by this rack. Playback metadata and artwork discovery run separately.
         hydrateHero3Items(sourceItems, activeAnimeId, preservePosition);
@@ -4498,6 +4658,7 @@ $(function () {
     }
 
     function abortHomeRequests() {
+        cancelHeroJikanArtwork();
         if (homeBootstrapRequest) homeBootstrapRequest.abort();
         if (homeRecentFilesRequest) homeRecentFilesRequest.abort();
         homeSectionRequests.forEach(function (request) { if (request) request.abort(); });
@@ -5169,6 +5330,7 @@ $(function () {
         return seasonId === 'special' ? '特别篇' : `第${seasonId}季`;
     }
 });
+}
 </script>
 </body>
 </html>

@@ -1,92 +1,34 @@
 # DanDanPlay Personal Web Style
 
-弹弹play Web1 的非官方视觉与交互改版，用连续 CD 架、媒体封套和放映控制台浏览自己的媒体库。
+弹弹play Web1 的非官方界面改版。**4.0** 适配弹弹play Windows **18.2.4**。
 
-**当前版本：3.7 · 兼容弹弹play Windows 18.2.4**
+[下载 4.0 安装包 ZIP](https://github.com/OuNiSang/DanDanPlay-Personal-Web-Style/releases/download/4.0/DanDanPlay-Personal-Web-Style-4.0.zip) · [SHA-256 校验文件](https://github.com/OuNiSang/DanDanPlay-Personal-Web-Style/releases/download/4.0/DanDanPlay-Personal-Web-Style-4.0.zip.sha256) · [观看 11 秒演示](https://github.com/OuNiSang/DanDanPlay-Personal-Web-Style/releases/download/4.0/Web1-4.0.mp4)
 
-**[下载 3.7 安装包 ZIP](https://github.com/OuNiSang/DanDanPlay-Personal-Web-Style/releases/download/3.7/DanDanPlay-Personal-Web-Style-3.7.zip)** · [版本说明与校验文件](https://github.com/OuNiSang/DanDanPlay-Personal-Web-Style/releases/tag/3.7)
+## 一座片库，三种逛法
 
-3.7 让浏览器在遇到已识别且原生不支持的 E-AC-3 音轨时自动启用软件解码，播放时可同时显示网页字幕列表提供的 ASS 字幕。字幕优先简体中文，然后是繁体中文，手动选择优先。Chrome 的 Global Speed 面板可以直接调整软解播放速度。当前引擎支持 0.5× 到 2×，超出范围时播放器会显示实际采用的倍速。
+在桌面首页按 **Tab**，从 3D 盒海切到斜墙，再切到正墙。再按一次回到唱片架。按 **Shift + Tab** 反向切换。
 
-> 电脑端默认使用 3.x 界面，右上角可切换稳定版。宽度不超过 768px 时自动使用 2.4 稳定布局。桌面模式仍沿用 Web1 3.0 标识，以保留原有偏好设置。新的播放器控制同时适用于桌面、稳定版和手机。
+![从星港档案的唱片盒切到斜墙，展开封面查看分集，再到正墙打开筛选并返回唱片架](screenshots/web1-4.0.gif)
 
-## 界面预览
-
-### 软件解码与中文字幕
-
-播放结束后默认倒计时 5 秒进入下一集，可取消或在设置中关闭自动连播。按 J 或点「跳过片头」快进 85 秒；按 ?、打开右键菜单或进入设置可查看快捷键。
-
-![3.7 桌面播放器使用 E-AC-3 软解，同时显示网页选择的简体字幕](screenshots/player-subtitles-3.7.png)
-
-![3.7 手机播放器横屏显示简体字幕](screenshots/player-subtitles-mobile-3.7.png)
-
-### 连续 CD 架与首次展开
-
-最近播放作品排成一整架收藏。架子高速入场、减速停稳，再原位展开；中间卡面便于阅读，两侧书脊保持连续。首次选片核对完成后，展开只等待实际使用封面的加载与解码；其余详情补全和外部搜图不挡住这次展开。后到数据保留当前选中作品。
-
-首次刷新会用本地文件观看记录核对默认作品，再与候选观看详情比较；封面已经呈现后，晚到数据保留本次作品和图片。文件索引读取失败时明确提示并保留其他浏览入口；索引有效但没有本地候选时使用限量详情回退。候选详情失败仍保留已确认的本地作品身份，不自动刷新整页。
-
-![Web1 3.6：读取最近播放、全宽 CD 架入场、停稳、展开，随后唤醒背景和播放器](screenshots/hero-entry-desktop-3.6.gif)
-
-![Web1 3.6 桌面首页：核对首次作品后的连续唱片架与放映控制台](screenshots/home-desktop-3.6.png)
-
-### 开盒、装载与播放
-
-选择作品后打开盒体，点击碟片装入播放器并进入播放页。Hero 的过场从碟片开始；详情文件行、上下集和播放列表则从实际点击的矩形区域展开。慢请求期间保持加载，媒体元数据就绪后揭幕，支持取消及错误退出。
-
-![Web1 3.4：选择作品、打开盒体、装载碟片，再交接到播放控制台](screenshots/hero-playback-motion-desktop-3.4.gif)
-
-### 最近更新与继续观看
-
-最近更新左侧固定为**今天**，向右依次是昨天及前五天，按访问者设备的本地日历划分。未来放送日期不提前计入更新，未知日期保持明确状态；拥挤日期在原有栏位内翻页，手机保留完整近期列表，“更早”和其他作品可进入媒体库归档。
-
-每张封面仅保留一个小角标：数字是可信的最新话数，**✓** 表示本地已有对应话，**↓** 表示本地尚缺。独立底色在复杂封面上保持可读；观看进度留在原有进度条与辅助信息中。无法确认最新话数时不伪造同步，也不显示“待核对”。日期继续兼容跨午夜、显式时区偏移和夏令时。
-
-![Web1 3.6 最近更新：本地放送日、七天归档与保留状态的日内分页](screenshots/recent-updates-desktop-3.6.png)
-
-![Web1 3.6 继续观看：核对本地观看记录，保留单一状态角标和进度](screenshots/continue-watching-desktop-3.6.png)
-
-![Web1 3.4 全部分区：播放动态、番剧目录与文件入口](screenshots/all-sections-desktop-3.4.webp)
-
-### 媒体库与详情
-
-番剧库保留分页封套、搜索、键盘操作及连续侧边详情。打开、加载和关闭详情时，背景卡片、归档分页和滚动位置保持不动；最近观看信息到达后更新现有卡片。季度栏和剧集列表共用抽屉宽度，定位最近观看集数时只滚动剧集列表。
-
-后台详情或日期变化保留日内分页、可见卡片和键盘焦点；新到放送日的作品会补入列表。当前聚焦项因日期过滤而移除时，焦点会转交给可见邻项或空态、搜索入口，不丢到整个页面。
-
-![Web1 3.6 近期归档：放送日期分组、连续浏览和单一状态角标](screenshots/library-desktop-3.6.png)
-
-![Web1 3.4 番剧详情：保持背景位置的连续侧栏](screenshots/library-drawer-desktop-3.4.webp)
-
-文件列表保留本地、远程、最近收录、未识别及独立文件入口。
-
-![Web1 3.4 文件列表](screenshots/filelist-desktop-3.4.webp)
-
-### 播放器
-
-播放控制栏内可直接切换**上一集 / 下一集**，顺序与播放列表一致，首尾自动禁用。**跳过片头**仍向前跳过 85 秒，保持原先播放或暂停状态，并限制在片尾。
-
-按 **F** 进入或退出播放器全屏；输入框、弹幕输入、输入法、组合键和长按重复不会误触。手机在视频表面左右拖动时显示目标位置，松手只提交一次；横跨整个播放器约对应 **90 秒**，保持原有播放或暂停状态。纵向滚动、多指、取消和换集不会提交旧位置，进度条、音量和设置保留各自操作。
-
-鼠标或触屏点击后释放按钮焦点，播放中的控制栏按原有计时自动收起；键盘操作保留清晰焦点，不误触全局播放快捷键。窄播放器使用图标与双行控制栏，为时间、弹幕和全屏按钮留出空间，三个控制区域均为 44×44px。
-
-![Web1 3.6 播放控制台：F 全屏、上一集、下一集与跳过片头](screenshots/player-desktop-3.6.png)
-
-![Web1 3.6 手机横拖：移动时预览目标时间，松手后一次定位，再向相反方向拖回](screenshots/player-seek-mobile-3.6.gif)
-
-### 手机端
-
-| 首页 | 番剧库 |
+| 视图 | 怎么逛 |
 | --- | --- |
-| ![Web1 3.6 手机端稳定首页](screenshots/home-stable-mobile-3.6.png) | ![Web1 3.6 手机端近期归档：放送日期与单一状态角标](screenshots/library-stable-mobile-3.6.png) |
+| 盒海 | ← → 挑作品，↓ 换到下一排，底栏同时右移一格。Enter 查看详情，O 开盒，/ 搜片名。 |
+| 斜墙 | 拖动浏览，点一张海报，邻图局部让位。点「选集」查看剧集，Esc 收起。 |
+| 正墙 | 平铺浏览，悬停顶部「筛选」切换排列和分组。拖动滑杆调整海报大小，点百分比恢复 100%。 |
 
-![Web1 3.6 手机播放器：上下集、跳过片头与横拖进度](screenshots/player-stable-mobile-3.6.png)
+双墙都能悬停展开筛选，也可以按 F 打开。轻按 Shift 切换全部、评分和分类，Shift 加左右方向键切换分组。触摸屏上轻点筛选，点外面收起。
 
-标有 3.7 的预览来自本次候选，标有 3.6 的预览展示上版保留的交互；历史标有 3.4/3.5 的素材展示保留的既有界面。所有公开预览使用虚构作品、明暗封面、长短标题与缺图案例，不含真实媒体清单、账号、服务器或播放记录。GIF 是界面演示，不代表实际设备帧率。
+三种视图共用分集目录。能看到媒体库提供的每集标题、播出和观看时间、同集不同版本、上次观看和未收录状态。缺少标题时显示集号。
+
+![斜墙原位选集，列出每集标题、时间和观看状态](screenshots/episodes-4.0.png)
+
+桌面首次使用默认进入 Rhine。已有界面偏好会保留。点齿轮，展开「更多选项与旧版入口」即可切换版本。手机和宽度不超过 768px 的窄屏沿用稳定布局。
+
+演示用虚构片名和合成封面录制。旧版动图与播放器说明见下方历史版本和对应 Release。
 
 ## 安装与回退
 
-1. 下载独立附件 **`DanDanPlay-Personal-Web-Style-3.7.zip`** 并完整解压，不要直接在压缩包内运行。
+1. 下载独立附件 **`DanDanPlay-Personal-Web-Style-4.0.zip`** 并完整解压，不要直接在压缩包内运行。
 2. 建议先退出弹弹play。
 3. 双击 `manage-style.bat`，选择 `1` 安装或重新应用。
 4. 在弹弹play中开启远程访问，进入客户端显示地址的 `/web1/index.html`。
@@ -107,6 +49,12 @@
 GitHub 自动生成的 `Source code` 压缩包仍可用，推荐使用独立安装附件。附件下载次数表示请求次数，不等于独立用户或安装人数；本项目没有为此添加使用遥测。
 
 ## 更新记录
+
+### 4.0
+
+- 新增盒海、斜墙和正墙切换，双墙共用筛选、缩放与选集体验。
+- 缩小斜墙展开时的移动范围，修复拖回原点和右键误选。三种视图统一标题、观看时间和多版本显示。
+- 新增桌面 Rhine 和 Studio 版本入口，保留旧版选择。公开包不包含私人片库映射和需要本机预生成媒体的音轨服务。
 
 ### 3.7
 
@@ -155,21 +103,13 @@ GitHub 自动生成的 `Source code` 压缩包仍可用，推荐使用独立安�
 
 ## 验证范围
 
-既有页面检查覆盖 2048、1440、1280、900、768 和 390px；播放器额外检查 360/320px、长时长、鼠标、键盘、触屏、全屏及二十次连续换集。功能记录覆盖正常、空内容、加载、失败、日期边界、重复打开/关闭详情、跳过片头和安装回退。
+本次使用弹弹play Windows 18.2.4.0 文件环境，在 PowerShell 7 和 Windows PowerShell 5.1 中验证安装、状态、重复应用和还原。安装包有 147 个运行文件，仍需客户端提供 Web1 基础资源。
 
-保留 NancyFx 模板、现有媒体库 API、DPlayer 控件、弹幕、播放记录、文件路由和版本偏好。新增固定版本 libmedia 客户端解码依赖；原生播放仍保留。安装器验证覆盖 PowerShell 7 和 Windows PowerShell 5.1。
+桌面检查覆盖三种视图、版本切换、共用分集目录和选集播放。源码门禁保留 5 项下载与遥控页面既有告警，涉及下载页重试和页面退出清理。首次切换视图仍可能有短暂停顿，实体触屏、Safari 和实际显卡帧率未验证。
 
-无头浏览器不等于实体手机、Safari 原生视频全屏或实际显卡认证。原生修饰键的新标签创建已检查，新标签完整加载仍有测试环境限制。快速连续切换的 60Hz 帧预算与真实显卡表现尚未完成验收，**不承诺 60fps**。不同编码、字幕与转码服务仍取决于弹弹play和浏览器。
+## 音频与字幕
 
-### 软件解码与验证边界
-
-软件解码使用官方 `@libmedia/avplayer@1.3.1`，固定源码提交 `152f629d3021fd8013efa464fcb7b55f9fbe7753`。E-AC-3 直接解为 PCM；不会上传、改写原媒体或生成转码副本。版本与第三方说明见 [libmedia NOTICE](payload/js/vendor/libmedia-1.3.1/NOTICE.txt)。
-
-播放器下方可切回原生；视频 URL 添加 `decoder=native` 强制原生，`decoder=software` 可显式试用软解码。自动判断失败、信息不足或混合音轨时保留原生路径。
-
-MP4 或 MKV 的音轨均为 E-AC-3 且浏览器报告不支持时，播放器会自动切换。网页字幕跟随软解播放时间，支持暂停、拖动、跳过片头和手机横屏。软解码下原生画中画、AirPlay 和截图功能不可用。已验收不代表全部编码、容器、手机或长时间播放均已验证；HEVC 软件视频解码可能消耗较多 CPU 与内存。未声称机器量化同步误差达到固定毫秒界限。
-
-全源码校验仍有 **5 项既存下载/遥控页面检查失败**：下载页同一整页重试命中两条规则，另有下载、电脑遥控、Android 遥控的 `beforeunload` 清理各一条。这些文件不在本次发布 payload，规则未删除、失败未改称通过，也未将无关修复混入本批。
+保留 E-AC-3 软件解码和网页字幕。第三方库使用 libmedia AVPlayer 1.3.1，原始入口和音频适配入口均随包提供。见 [组件说明](payload/js/vendor/libmedia-1.3.1/NOTICE.txt) 与 [适配入口复现脚本](scripts/rebuild-audio-bridge.py)。
 
 ## 自定义目录与打包
 
@@ -181,7 +121,7 @@ pwsh -NoProfile -File .\scripts\manage-style.ps1 -Action restore -TargetPath "D:
 
 管理器兼容 Windows PowerShell 5.1。命令行遇到版本不匹配时默认退出；仅在自行确认兼容性后才考虑 `-Force`。
 
-维护者可用 PowerShell 7 执行 `scripts/build-release.ps1 -Version 3.7`，向 `dist/` 生成 ZIP 与校验文件。脚本核对 manifest 和 payload 完整文件集合，并拒绝覆盖已有产物。
+维护者可用 PowerShell 7 执行 `scripts/build-release.ps1 -Version 4.0`，向 `dist/` 生成 ZIP 与校验文件。脚本核对 manifest 和 payload 完整文件集合，并拒绝覆盖已有产物。
 
 `payload/` 按实际测试源码保留文件字节，Git 不自动改写其中的行尾；安装附件与对应版本的 payload 可逐文件校验。
 
@@ -189,4 +129,4 @@ pwsh -NoProfile -File .\scripts\manage-style.ps1 -Action restore -TargetPath "D:
 
 本项目是个人维护的非官方界面修改，与弹弹play官方无隶属或背书关系。应用中的作品图片来自用户媒体库及元数据服务；公开包不附带真实番剧图片、媒体、账号配置、服务器地址、播放记录；弹弹play自带的基础前端资源仍由原应用提供。libmedia 第三方组件及许可随本版本一并提供。
 
-本版第三方解码器字节未变，对应源码、构建说明和许可文档继续由 [3.5 源码材料 ZIP](https://github.com/OuNiSang/DanDanPlay-Personal-Web-Style/releases/download/3.5/DanDanPlay-Personal-Web-Style-3.5-corresponding-source.zip) 单独提供。FFmpeg 来源按上游同版生成头文件关联到固定提交；未执行逐字节重编验证，WASM 不作 LGPL-only 声明。
+本版沿用已有解码器 WASM，对应源码、构建说明和许可文档继续由 [3.5 源码材料 ZIP](https://github.com/OuNiSang/DanDanPlay-Personal-Web-Style/releases/download/3.5/DanDanPlay-Personal-Web-Style-3.5-corresponding-source.zip) 单独提供。FFmpeg 来源按上游同版生成头文件关联到固定提交；未执行逐字节重编验证，WASM 不作 LGPL-only 声明。

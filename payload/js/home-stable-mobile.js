@@ -56,7 +56,8 @@
             backgroundImage = window.getComputedStyle(source).backgroundImage;
         }
         if (target.style.backgroundImage !== backgroundImage) {
-            target.style.backgroundImage = backgroundImage || '';
+            if (window.HeroArtwork) HeroArtwork.swap(target, backgroundImage || '', true);
+            else target.style.backgroundImage = backgroundImage || '';
         }
     }
 
@@ -83,7 +84,8 @@
 
         var sourceUrl = sourceImage.getAttribute('src') || sourceImage.currentSrc || '';
         if (sourceUrl && targetImage.getAttribute('src') !== sourceUrl) {
-            targetImage.setAttribute('src', sourceUrl);
+            if (window.HeroArtwork) HeroArtwork.swap(targetImage, sourceUrl, false);
+            else targetImage.setAttribute('src', sourceUrl);
         }
         ['srcset', 'sizes'].forEach(function (name) {
             copyAttribute(sourceImage, targetImage, name);

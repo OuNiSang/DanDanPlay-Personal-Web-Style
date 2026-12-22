@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html data-web1-page="filelist" lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +9,8 @@
     <link href="css/font-awesome-all-6.5.2.min.css" rel="stylesheet">
     @Partial['style.sshtml'];
     <link data-web1-v3 href="css/web1-v3-filelist-desktop.css?v=@Model.StaticResourceVersion&amp;ui=3.0-filelist-r2" rel="stylesheet" media="(min-width: 769px)">
-    <script>if (window.Web1UiVersion) window.Web1UiVersion.syncStyles();</script>
+    <script>if (window.Web1UiVersion) window.Web1UiVersion.syncStyles();</script><script>document.write(window.Web1Edition === 'b' ? '\n<link rel="stylesheet" href="css/rhine-edition.css?ui=803234a5216f77"><script defer src="js/rhine-edition.js?ui=03810c6c7630b1"><\/script>' : window.Web1Edition === 'a' ? '\n<link rel="stylesheet" href="css/studio-edition.css?ui=0c4beb0780c2d3"><script defer src="js/studio-edition.js?ui=3a9133cd1e587f"><\/script>' : '');document.currentScript.remove();</script>
+
 </head>
 <body class="filelist-page--v3">
 
@@ -107,11 +108,16 @@
 </footer>
 
 <script src="js/jquery-3.7.1.min.js"></script>
-<script src="js/library-navigation.js?v=@Model.StaticResourceVersion&amp;ui=3.0-library-r3"></script>
+<script>document.write(window.Web1Edition ? '<script src="js/dual-library-navigation.js?v=@Model.StaticResourceVersion&amp;ui=545d616a3236df"><\/script>' : '<script src="js/library-navigation.js?v=@Model.StaticResourceVersion&amp;ui=3.0-library-r3"><\/script>');document.currentScript.remove();</script>
+
 <script src="js/bootstrap.bundle-5.3.3.min.js"></script>
 <script src="js/lazysizes-5.3.1.min.js"></script>
 
 <script>
+if (window.Web1Edition) {
+window.Web1PageValues = { FileListApi: "@Model.FileListApi" };
+document.write('<script src="js/dual-filelist-page.js?ui=b7d30306d80e90"><\/script>');
+} else {
     $(document).ready(function () {
         var fileListApi = "@Model.FileListApi";
         var currentPath = decodeURIComponent(new URLSearchParams(window.location.search).get('path') || "");
@@ -300,6 +306,7 @@
             }
         }
     });
+}
 </script>
 
 </body>

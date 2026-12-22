@@ -1,0 +1,618 @@
+/* Remote Android Controller Styles */
+
+body {
+    padding-bottom: 20px;
+}
+
+.remote-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+header {
+    padding: 10px 0;
+    margin-bottom: 12px;
+}
+
+header h1 {
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.page-title {
+    display: none;
+}
+
+/* ===== 连接设置面板 ===== */
+.connection-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.connection-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.connection-form input {
+    flex: 1;
+    min-width: 0;
+}
+
+.connection-form input:first-child {
+    flex: 2;
+}
+
+.connection-status {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-disconnected {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.status-connecting {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.status-connected {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.connection-status i {
+    font-size: 1rem;
+}
+
+/* ===== 播放器信息 ===== */
+.player-info {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.player-status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.status-playing {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.status-paused {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.status-stopped {
+    background: #f5f5f5;
+    color: #616161;
+}
+
+.current-media {
+    margin-top: 8px;
+}
+
+.media-title {
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--text-color);
+    margin-bottom: 2px;
+    word-break: break-word;
+}
+
+.media-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    word-break: break-word;
+}
+
+/* ===== 进度条 ===== */
+.progress-section {
+    margin-top: 10px;
+}
+
+.time-display {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.progress-bar-container {
+    background: #e0e0e0;
+    height: 6px;
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    touch-action: none;
+}
+
+.progress-bar-fill {
+    background: #1976d2;
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* ===== 播放控制面板 ===== */
+.control-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+.control-section {
+    margin-bottom: 14px;
+}
+
+.control-section:last-child {
+    margin-bottom: 0;
+}
+
+.control-section-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.playback-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.control-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    touch-action: manipulation;
+}
+
+.control-btn:active {
+    transform: scale(0.92);
+}
+
+.control-btn-large {
+    width: 70px;
+    height: 70px;
+    font-size: 28px;
+}
+
+.control-btn-small {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+}
+
+.btn-primary-control {
+    background: #1976d2;
+    color: white;
+}
+
+.btn-secondary-control {
+    background: #757575;
+    color: white;
+}
+
+.btn-danger-control {
+    background: #d32f2f;
+    color: white;
+}
+
+/* ===== 音量控制 ===== */
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.volume-slider {
+    flex: 1;
+}
+
+.volume-value {
+    min-width: 45px;
+    text-align: right;
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+
+/* ===== 快速定位 ===== */
+.seek-controls {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.seek-controls .btn {
+    padding: 6px 8px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    flex: 0 0 auto;
+}
+
+/* ===== 弹幕设置面板 ===== */
+.danmu-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.danmu-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0;
+    cursor: pointer;
+}
+
+.danmu-toggle-btn i {
+    transition: transform 0.3s ease;
+}
+
+.danmu-toggle-btn.collapsed i {
+    transform: rotate(-90deg);
+}
+
+.danmu-content {
+    margin-top: 12px;
+    display: none;
+}
+
+.danmu-content.show {
+    display: block;
+}
+
+.danmu-setting-group {
+    margin-bottom: 12px;
+}
+
+.danmu-setting-group:last-child {
+    margin-bottom: 0;
+}
+
+.danmu-setting-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.danmu-setting-label label {
+    font-weight: 500;
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+.danmu-value-display {
+    font-weight: 600;
+    color: #1976d2;
+    font-size: 0.85rem;
+}
+
+.danmu-slider {
+    width: 100%;
+}
+
+.danmu-checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+}
+
+.danmu-checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+}
+
+.danmu-checkbox-item input[type="checkbox"] {
+    cursor: pointer;
+}
+
+.danmu-checkbox-item label {
+    margin-bottom: 0;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.9rem;
+}
+
+.danmu-select-group {
+    display: flex;
+    gap: 8px;
+}
+
+.danmu-select-group select {
+    flex: 1;
+    font-size: 0.9rem;
+}
+
+/* ===== 底部 ===== */
+.footer {
+    margin-top: 15px;
+    font-size: 0.8rem;
+}
+
+/* ===== 加载状态 ===== */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.loading-overlay.show {
+    display: flex;
+}
+
+.loading-spinner {
+    color: white;
+    font-size: 2rem;
+}
+
+/* ===== 播放速度控制 ===== */
+.speed-controls {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.speed-controls .btn {
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    min-width: 55px;
+}
+
+.speed-controls .btn.active {
+    background-color: #1976d2;
+    color: white;
+    border-color: #1976d2;
+}
+
+.speed-slider {
+    flex: 1;
+    min-width: 0;
+}
+
+.speed-value {
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+/* ===== 亮度调整 ===== */
+.brightness-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.brightness-slider {
+    flex: 1;
+    min-width: 0;
+}
+
+.brightness-value {
+    font-weight: 500;
+    color: var(--text-color);
+    min-width: 40px;
+    text-align: right;
+}
+
+/* ===== 按钮样式 ===== */
+.btn-connect {
+    white-space: nowrap;
+}
+
+.btn-disconnect {
+    white-space: nowrap;
+}
+
+/* ===== 响应式设计 ===== */
+@media (max-width: 576px) {
+    body {
+        padding: 1rem;
+    }
+
+    .container {
+        padding: 1rem;
+    }
+
+    .remote-container {
+        padding: 0 2px;
+    }
+
+    header {
+        padding: 8px 0;
+        margin-bottom: 8px !important;
+    }
+
+    header h1 {
+        font-size: 1.15rem;
+    }
+
+    .connection-panel,
+    .player-info,
+    .control-panel {
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+    }
+
+    .player-status {
+        padding: 2px 8px;
+        font-size: 0.75rem;
+        margin-bottom: 6px;
+    }
+
+    .media-title {
+        font-size: 0.95rem;
+        margin-bottom: 2px;
+    }
+
+    .media-subtitle {
+        font-size: 0.8rem;
+    }
+
+    .time-display {
+        font-size: 0.75rem;
+        margin-bottom: 5px;
+    }
+
+    .progress-bar-container {
+        height: 5px;
+    }
+
+    .connection-form {
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 8px;
+    }
+
+    .connection-form input,
+    .connection-form button {
+        width: 100%;
+        font-size: 0.9rem;
+    }
+
+    .form-control,
+    .form-range,
+    .form-select {
+        font-size: 0.9rem;
+    }
+
+    .connection-status {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+
+    .control-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+    }
+
+    .control-btn-large {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+
+    .control-btn-small {
+        width: 42px;
+        height: 42px;
+        font-size: 16px;
+    }
+
+    .playback-controls {
+        gap: 10px;
+    }
+
+    .volume-control {
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .volume-value {
+        font-size: 0.85rem;
+        min-width: 35px;
+    }
+
+    .speed-controls {
+        gap: 5px;
+    }
+
+    .speed-controls .btn {
+        padding: 4px 8px;
+        font-size: 0.8rem;
+        min-width: 50px;
+    }
+
+    .brightness-controls {
+        gap: 6px;
+    }
+
+    .brightness-value {
+        font-size: 0.85rem;
+        min-width: 35px;
+    }
+
+    .seek-controls {
+        gap: 4px;
+    }
+
+    .seek-controls .btn {
+        font-size: 0.75rem;
+        padding: 5px 6px;
+    }
+
+    .control-section-title {
+        font-size: 0.85rem;
+        margin-bottom: 6px;
+        gap: 5px;
+    }
+
+    .control-section {
+        margin-bottom: 10px;
+    }
+
+    .danmu-checkbox-group {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+}

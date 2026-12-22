@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html data-web1-page="download" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="shortcut icon" href="css/icon.png" type="image/x-icon" />
+    <title>@Model.WebSiteName - 下载任务管理</title>
+    <link href="css/bootstrap-5.3.3.min.css" rel="stylesheet">
+    <link href="css/font-awesome-all-6.5.2.min.css" rel="stylesheet">
+    @Partial['style.sshtml'];
+    <style>
+        .task-list {
+            margin-top: 15px;
+        }
+
+        .task-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            transition: all 0.2s;
+        }
+
+        .task-item:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .task-status-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .task-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-color);
+            flex: 1;
+            margin-right: 10px;
+            word-break: break-all;
+            line-height: 1.2;
+        }
+
+        .task-status {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .status-downloading,
+        .status-starting,
+        .status-hashing,
+        .status-metadata {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .status-paused,
+        .status-stopping,
+        .status-stopped {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .status-seeding {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .status-error {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        .status-waitingforstart {
+            background: #f5f5f5;
+            color: #616161;
+        }
+
+        .task-item.deleted {
+            opacity: 0.85;
+            background: #fafafa;
+        }
+
+        .task-item.deleted .task-name::before {
+            content: '\f2ed ';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #999;
+            margin-right: 5px;
+        }
+
+        .deleted-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            background: #e0e0e0;
+            color: #666;
+            margin-left: 8px;
+        }
+
+        .task-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 4px;
+            margin-bottom: 5px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .task-info-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .task-info-item i {
+            margin-right: 3px;
+            width: 12px;
+            font-size: 0.7rem;
+        }
+
+        .task-progress {
+            margin-bottom: 5px;
+        }
+
+        .progress {
+            height: 5px;
+            background-color: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .task-actions .btn {
+            padding: 2px 8px;
+            font-size: 0.7rem;
+        }
+
+        .toolbar {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .filter-tabs .btn {
+            border-radius: 16px;
+            padding: 5px 12px;
+            font-size: 0.85rem;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-actions .btn {
+            padding: 5px 12px;
+            font-size: 0.85rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .task-files {
+            margin-top: 6px;
+            padding: 6px;
+            background: var(--bg-color);
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .task-files-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--text-color);
+        }
+
+        .task-files-toggle {
+            cursor: pointer;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            white-space: nowrap;
+            background: #f0f0f0;
+            color: #666;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .task-files-toggle:hover {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .task-files-toggle i {
+            font-size: 0.65rem;
+        }
+
+        .task-files-list {
+            display: none;
+            margin-top: 4px;
+        }
+
+        .task-files-list.show {
+            display: block;
+        }
+
+        .task-file-item {
+            padding: 6px 8px;
+            margin-bottom: 4px;
+            background: var(--card-bg);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            border: 1px solid #e0e0e0;
+        }
+
+        .task-file-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .task-file-name {
+            color: var(--text-color);
+            font-weight: 500;
+            word-break: break-all;
+            line-height: 1.3;
+            flex: 1;
+        }
+
+        .task-file-progress-text {
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            white-space: nowrap;
+        }
+
+        .task-file-path {
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            word-break: break-all;
+            line-height: 1.2;
+        }
+
+        /* 修复模态框 z-index 问题 */
+        .modal-backdrop {
+            z-index: 1040 !important;
+        }
+
+        .modal {
+            z-index: 1050 !important;
+        }
+
+        @media (max-width: 768px) {
+            .task-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            
+            .task-status-wrapper {
+                align-self: flex-end;
+            }
+
+            .task-info {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .task-actions .btn {
+                font-size: 0.7rem;
+                padding: 2px 6px;
+            }
+            
+            .task-name {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+<script>document.write(window.Web1Edition === 'b' ? '<link rel="stylesheet" href="css/rhine-edition.css?ui=803234a5216f77"><script defer src="js/rhine-edition.js?ui=03810c6c7630b1"><\/script>\n' : window.Web1Edition === 'a' ? '<link rel="stylesheet" href="css/studio-edition.css?ui=0c4beb0780c2d3"><script defer src="js/studio-edition.js?ui=3a9133cd1e587f"><\/script>\n' : '');document.currentScript.remove();</script>
+</head>
+
+<body>
+    <div class="container">
+        <header class="d-flex justify-content-between align-items-center mb-4">
+            <h1><i class="fas fa-download"></i> @Model.WebSiteName<script>Web1UiVersion.markup(["</h1>", "</h1><button id=\"theme-toggle\" class=\"btn theme-toggle\" type=\"button\" aria-label=\"切换明暗\"></button>"]);</script>
+            <a href="index.html" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> 返回首页
+            </a>
+        </header>
+
+        <main>
+<script>Web1UiVersion.markup(["<section>\n                <h2 class=\"page-title\">下载任务管理</h2>", "<section class=\"ed-queue\" aria-labelledby=\"edQueueTitle\">\n                <div class=\"ed-queue-title\">\n        <h2 class=\"page-title\" id=\"edQueueTitle\">下载任务</h2>\n        <div class=\"ed-speeds\">\n            <span><i class=\"fas fa-arrow-down\"></i><span class=\"visually-hidden\">下载速度</span><b id=\"edRateDown\">—</b></span>\n            <span><i class=\"fas fa-arrow-up\"></i><span class=\"visually-hidden\">上传速度</span><b id=\"edRateUp\">—</b></span>\n        </div>\n    </div>"]);</script>
+
+                <div class="toolbar">
+<script>Web1UiVersion.markup(["<div class=\"filter-tabs\">", "<nav class=\"filter-tabs\" aria-label=\"任务状态\">"]);</script>
+                        <button class="btn btn-primary active" data-filter="all">
+<script>Web1UiVersion.markup(["<i class=\"fas fa-list\"></i> 全部 (<span id=\"count-all\">0</span>)", "<i class=\"fas fa-list\"></i> <span class=\"ed-filter-caption\">全部</span> <span class=\"ed-count\" id=\"count-all\">0</span>"]);</script>
+                        </button>
+                        <button class="btn btn-outline-primary" data-filter="downloading">
+<script>Web1UiVersion.markup(["<i class=\"fas fa-arrow-down\"></i> 下载中 (<span id=\"count-downloading\">0</span>)", "<i class=\"fas fa-arrow-down\"></i> <span class=\"ed-filter-caption\">下载中</span> <span class=\"ed-count\" id=\"count-downloading\">0</span>"]);</script>
+                        </button>
+                        <button class="btn btn-outline-primary" data-filter="completed">
+<script>Web1UiVersion.markup(["<i class=\"fas fa-check-circle\"></i> 已完成 (<span id=\"count-completed\">0</span>)", "<i class=\"fas fa-check-circle\"></i> <span class=\"ed-filter-caption\">已完成</span> <span class=\"ed-count\" id=\"count-completed\">0</span>"]);</script>
+                        </button>
+                        <button class="btn btn-outline-primary" data-filter="paused">
+<script>Web1UiVersion.markup(["<i class=\"fas fa-pause-circle\"></i> 已暂停 (<span id=\"count-paused\">0</span>)", "<i class=\"fas fa-pause-circle\"></i> <span class=\"ed-filter-caption\">已暂停</span> <span class=\"ed-count\" id=\"count-paused\">0</span>"]);</script>
+                        </button>
+                        <button class="btn btn-outline-primary" data-filter="failed">
+<script>Web1UiVersion.markup(["<i class=\"fas fa-exclamation-circle\"></i> 失败 (<span id=\"count-failed\">0</span>)", "<i class=\"fas fa-exclamation-circle\"></i> <span class=\"ed-filter-caption\">失败</span> <span class=\"ed-count\" id=\"count-failed\">0</span>"]);</script>
+                        </button>
+                        <button class="btn btn-outline-primary" data-filter="deleted">
+<script>Web1UiVersion.markup(["<i class=\"fas fa-trash-restore\"></i> 回收站 (<span id=\"count-deleted\">0</span>)", "<i class=\"fas fa-trash-restore\"></i> <span class=\"ed-filter-caption\">回收站</span> <span class=\"ed-count\" id=\"count-deleted\">0</span>"]);</script>
+                        </button>
+<script>Web1UiVersion.markup(["</div>", "</nav>"]);</script>
+
+                    <div class="toolbar-actions">
+                        <button class="btn btn-success" id="addTaskBtn">
+                            <i class="fas fa-plus"></i> 添加任务
+                        </button>
+                        <button class="btn btn-outline-secondary" id="refreshBtn">
+                            <i class="fas fa-sync"></i> 刷新
+                        </button>
+                    </div>
+                </div>
+
+<script>Web1UiVersion.markup(["<div id=\"loadingIndicator\" class=\"loading\">", "<div id=\"edTaskNotice\" role=\"status\" hidden><span></span><button class=\"btn\" type=\"button\" id=\"edTaskDismiss\">知道了</button></div>\n            <div id=\"loadingIndicator\" class=\"loading\" role=\"status\">"]);</script>
+                    <i class="fas fa-spinner fa-spin"></i>
+                </div>
+
+                <div id="taskList" class="task-list" style="display: none;">
+                    <!-- 任务列表将通过JavaScript动态加载 -->
+                </div>
+
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <p>暂无下载任务</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>
+                @IfNot.IsAnonymous
+                当前用户: @Model.UserName
+                <a href="/web1/logout" class="btn btn-sm btn-outline-secondary">
+                    <i class="fas fa-sign-out-alt"></i> 退出登录
+                </a> |
+                @EndIf
+                @Model.ServerInfo
+            </p>
+        </footer>
+    </div>
+
+    <!-- 添加任务模态框 -->
+<script>Web1UiVersion.markup(["<div class=\"modal fade\" id=\"addTaskModal\" tabindex=\"-1\">", "<div class=\"modal fade\" id=\"addTaskModal\" tabindex=\"-1\" aria-labelledby=\"edAddTitle\">"]);</script>
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+<script>Web1UiVersion.markup(["<h5 class=\"modal-title\"><i class=\"fas fa-plus\"></i> 添加下载任务</h5>\n                    <button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\"></button>", "<h5 class=\"modal-title\" id=\"edAddTitle\"><i class=\"fas fa-plus\"></i> 添加下载任务</h5>\n                    <button type=\"button\" class=\"btn-close\" aria-label=\"关闭\" data-bs-dismiss=\"modal\"></button>"]);</script>
+                </div>
+                <div class="modal-body">
+<script>Web1UiVersion.markup(["<form id=\"addTaskForm\">", "<form id=\"addTaskForm\" novalidate>"]);</script>
+                        <div class="mb-3">
+                            <label for="taskUrl" class="form-label">磁力链接</label>
+<script>Web1UiVersion.markup(["<input type=\"text\" class=\"form-control\" id=\"taskUrl\" placeholder=\"输入磁力链接（magnet:?xt=urn:btih:...）\" required>", "<input type=\"text\" class=\"form-control\" id=\"taskUrl\" aria-describedby=\"edAddError\" autocomplete=\"off\" spellcheck=\"false\" placeholder=\"输入磁力链接（magnet:?xt=urn:btih:...）\" required>"]);</script>
+                            <div class="form-text text-muted">
+                                <i class="fas fa-info-circle"></i> 目前仅支持磁力链接（Magnet URI）
+                            </div>
+                        </div>
+                        <div class="mb-3">
+<script>Web1UiVersion.markup(["<label for=\"taskPath\" class=\"form-label\">保存路径（可选）</label>", "<label for=\"taskPath\" class=\"form-label\">保存路径</label>"]);</script>
+                            <input type="text" class="form-control" id="taskPath" placeholder="留空使用默认路径" disabled>
+                            <div class="form-text text-muted">
+                                <i class="fas fa-info-circle"></i> 当前服务器 API 暂不支持自定义路径，将使用默认下载目录
+                            </div>
+                        </div>
+<script>Web1UiVersion.markup(["</form>", "<p class=\"ed-add-error\" id=\"edAddError\" role=\"alert\" hidden></p></form>"]);</script>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+<script>Web1UiVersion.markup(["<button type=\"button\" class=\"btn btn-primary\" id=\"confirmAddTask\">", "<button type=\"submit\" form=\"addTaskForm\" class=\"btn btn-primary\" id=\"confirmAddTask\">"]);</script>
+                        <i class="fas fa-check"></i> 添加
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/bootstrap.bundle-5.3.3.min.js"></script>
+
+    <script>
+if (window.Web1Edition) {
+document.write('<script src="js/dual-download-page.js?ui=317a7f8d39e1f5"><\/script>');
+} else {
+        $(document).ready(function () {
+            var taskList = [];
+            var currentFilter = 'all';
+            var addTaskModal = new bootstrap.Modal(document.getElementById('addTaskModal'));
+            var autoRefreshInterval = null;
+
+            // 格式化字节大小
+            function formatBytes(bytes) {
+                if (bytes === 0) return '0 B';
+                const k = 1024;
+                const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return (bytes / Math.pow(k, i)).toFixed(2) + ' ' + sizes[i];
+            }
+
+            // 格式化速度
+            function formatSpeed(bytesPerSecond) {
+                if (bytesPerSecond === 0) return '0 KB/s';
+                const k = 1024;
+                const sizes = ['B/s', 'KB/s', 'MB/s', 'GB/s'];
+                const i = Math.floor(Math.log(bytesPerSecond) / Math.log(k));
+                return (bytesPerSecond / Math.pow(k, i)).toFixed(2) + ' ' + sizes[i];
+            }
+
+            // 格式化时间
+            function formatTime(seconds) {
+                if (!seconds || seconds <= 0) return 'N/A';
+                if (seconds < 60) return Math.round(seconds) + ' 秒';
+                if (seconds < 3600) return Math.round(seconds / 60) + ' 分钟';
+                if (seconds < 86400) return Math.round(seconds / 3600) + ' 小时';
+                return Math.round(seconds / 86400) + ' 天';
+            }
+
+            // 状态映射
+            function getStatusInfo(state) {
+                const statusMap = {
+                    'WaitingForStart': { text: '等待开始', class: 'waitingforstart' },
+                    'Starting': { text: '正在启动', class: 'starting' },
+                    'Downloading': { text: '下载中', class: 'downloading' },
+                    'Paused': { text: '已暂停', class: 'paused' },
+                    'Seeding': { text: '做种中', class: 'seeding' },
+                    'Stopping': { text: '正在停止', class: 'stopping' },
+                    'Stopped': { text: '已停止', class: 'stopped' },
+                    'Hashing': { text: '校验中', class: 'hashing' },
+                    'Metadata': { text: '获取元数据中', class: 'metadata' },
+                    'Error': { text: '错误', class: 'error' }
+                };
+                return statusMap[state] || { text: state, class: 'waitingforstart' };
+            }
+
+            // 获取状态对应的筛选类别
+            function getFilterCategory(state, isDeleted) {
+                if (isDeleted) {
+                    return 'deleted';
+                }
+                if (state === 'Downloading' || state === 'Starting' || state === 'Hashing' || state === 'Metadata') {
+                    return 'downloading';
+                } else if (state === 'Seeding') {
+                    return 'completed';
+                } else if (state === 'Paused' || state === 'Stopped' || state === 'Stopping') {
+                    return 'paused';
+                } else if (state === 'Error') {
+                    return 'failed';
+                }
+                return 'waiting';
+            }
+
+            function loadTasks(isInitialLoad) {
+                if (isInitialLoad === undefined) {
+                    isInitialLoad = taskList.length === 0;
+                }
+
+                if (isInitialLoad) {
+                    $('#loadingIndicator').show();
+                    $('#taskList').hide();
+                    $('#emptyState').hide();
+                } else {
+                    // 后台刷新时，刷新按钮显示动画
+                    var $refreshBtn = $('#refreshBtn');
+                    var $refreshIcon = $refreshBtn.find('i');
+                    $refreshIcon.addClass('fa-spin');
+                    // 视觉反馈：按钮稍微变暗
+                    $refreshBtn.css('opacity', '0.6');
+                }
+
+                // 调用真实API
+                $.ajax({
+                    url: '/api/v1/download/tasks',
+                    method: 'GET',
+                    success: function (response) {
+                        taskList = response || [];
+                        
+                        if (isInitialLoad) {
+                            $('#loadingIndicator').hide();
+                        } else {
+                            // 停止刷新按钮动画
+                            var $refreshBtn = $('#refreshBtn');
+                            var $refreshIcon = $refreshBtn.find('i');
+                            setTimeout(function() {
+                                $refreshIcon.removeClass('fa-spin');
+                                $refreshBtn.css('opacity', '1');
+                            }, 400);
+                        }
+                        
+                        if (taskList.length === 0) {
+                            $('#emptyState').show();
+                            $('#taskList').hide();
+                        } else {
+                            $('#taskList').show();
+                            $('#emptyState').hide();
+                            
+                            // 首次加载全量渲染，后续增量更新
+                            if (isInitialLoad) {
+                                renderTasks();
+                            } else {
+                                updateTasks();
+                            }
+                        }
+
+                        updateCounts();
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('加载任务列表失败:', error);
+                        if (isInitialLoad) {
+                            $('#loadingIndicator').html('<p class="text-danger">加载失败：' + error + '，<a href="javascript:location.reload()">请重试</a></p>');
+                        } else {
+                            // 停止刷新按钮动画
+                            var $refreshBtn = $('#refreshBtn');
+                            var $refreshIcon = $refreshBtn.find('i');
+                            $refreshIcon.removeClass('fa-spin');
+                            $refreshBtn.css('opacity', '1');
+                        }
+                        taskList = [];
+                        updateCounts();
+                    }
+                });
+            }
+
+            function renderTasks() {
+                var $taskList = $('#taskList');
+                $taskList.empty();
+
+                var filteredTasks = taskList.filter(function (task) {
+                    if (currentFilter === 'all') return true;
+                    return getFilterCategory(task.State, task.IsDeleted) === currentFilter;
+                });
+
+                if (filteredTasks.length === 0) {
+                    $('#emptyState').show();
+                    $('#taskList').hide();
+                    return;
+                }
+
+                $('#emptyState').hide();
+                $('#taskList').show();
+
+                filteredTasks.forEach(function (task) {
+                    var taskHtml = buildTaskHtml(task);
+                    $taskList.append(taskHtml);
+                });
+            }
+
+            // 构建任务HTML
+            function buildTaskHtml(task) {
+                var statusInfo = getStatusInfo(task.StateText || task.State);
+                var statusClass = 'status-' + statusInfo.class;
+                var statusText = statusInfo.text;
+                
+                // 添加删除标记
+                var deletedClass = task.IsDeleted ? ' deleted' : '';
+                var deletedBadge = task.IsDeleted ? '<span class="deleted-badge"><i class="fas fa-trash-restore"></i> 回收站</span>' : '';
+
+                var progressPercent = (task.Progress * 100).toFixed(1);
+                var progressBarClass = {
+                    'downloading': 'bg-primary',
+                    'starting': 'bg-primary',
+                    'hashing': 'bg-info',
+                    'metadata': 'bg-info',
+                    'seeding': 'bg-success',
+                    'paused': 'bg-warning',
+                    'stopped': 'bg-warning',
+                    'stopping': 'bg-warning',
+                    'error': 'bg-danger',
+                    'waitingforstart': 'bg-secondary'
+                }[statusInfo.class] || 'bg-secondary';
+
+                // 构建操作按钮
+                var actions = '';
+                if (task.IsDeleted) {
+                    // 回收站中的任务显示重新开始和彻底删除按钮
+                    actions += `<button class="btn btn-sm btn-success" onclick="resumeTask('${task.Id}')">
+                        <i class="fas fa-play"></i> 重新开始下载
+                    </button>`;
+                    actions += `<button class="btn btn-sm btn-danger" onclick="deleteTask('${task.Id}', true)">
+                        <i class="fas fa-trash-alt"></i> 彻底删除
+                    </button>`;
+                } else {
+                    // 正常任务的操作按钮
+                    if (task.State === 'Downloading' || task.State === 'Starting' || task.State === 'WaitingForStart' || task.State === 'Seeding') {
+                        actions += `<button class="btn btn-sm btn-warning" onclick="pauseTask('${task.Id}')">
+                            <i class="fas fa-pause"></i> 暂停
+                        </button>`;
+                    }
+                    if (task.State === 'Paused' || task.State === 'Stopped' || task.State === 'Error') {
+                        actions += `<button class="btn btn-sm btn-success" onclick="resumeTask('${task.Id}')">
+                            <i class="fas fa-play"></i> 继续
+                        </button>`;
+                    }
+                    actions += `<button class="btn btn-sm btn-danger" onclick="deleteTask('${task.Id}', false)">
+                        <i class="fas fa-times"></i> 移除
+                    </button>`;
+                    actions += `<button class="btn btn-sm btn-danger" onclick="deleteTask('${task.Id}', true)">
+                        <i class="fas fa-trash"></i> 删除文件
+                    </button>`;
+                }
+
+                // 构建文件列表按钮和内容
+                var filesToggleBtn = '';
+                var filesListHtml = '';
+                if (task.Files && task.Files.length > 0) {
+                    filesToggleBtn = `
+                        <span class="task-files-toggle" onclick="toggleTaskFiles('${task.Id}')">
+                            <i class="fas fa-chevron-down" id="files-icon-${task.Id}"></i> 文件 (${task.Files.length})
+                        </span>
+                    `;
+                    
+                    filesListHtml = `
+                        <div class="task-files" id="files-${task.Id}" style="display: none;">
+                            <div class="task-files-header">
+                                <span><i class="fas fa-file"></i> 包含 ${task.Files.length} 个文件</span>
+                            </div>
+                            <div class="task-files-list show">
+                                ${task.Files.map((file, index) => {
+                                    // 提取文件名（从完整路径中）
+                                    var fullPath = file.FilePath || '未知';
+                                    var fileName = fullPath.split('\\').pop().split('/').pop();
+                                    
+                                    // 从 API 获取文件进度
+                                    var fileProgress = file.Progress || 0;
+                                    var fileProgressPercent = (fileProgress * 100).toFixed(1);
+                                    
+                                    return `
+                                        <div class="task-file-item">
+                                            <div class="task-file-header">
+                                                <div class="task-file-name">
+                                                    <i class="fas fa-file-video"></i> ${fileName}
+                                                </div>
+                                                <div class="task-file-progress-text">
+                                                    ${fileProgressPercent}%
+                                                </div>
+                                            </div>
+                                            <div class="task-file-path">
+                                                ${fullPath}
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="task-item${deletedClass}" data-task-id="${task.Id}" data-status="${task.StateText}" data-deleted="${task.IsDeleted}">
+                        <div class="task-header">
+                            <div class="task-name">${task.Title}${deletedBadge}</div>
+                            <div class="task-status-wrapper">
+                                ${filesToggleBtn}
+                                <span class="task-status ${statusClass}">${statusText}</span>
+                            </div>
+                        </div>
+                        <div class="task-info">
+                            <div class="task-info-item">
+                                <i class="fas fa-hdd"></i>
+                                <span>${formatBytes(task.DownloadedBytes)} / ${formatBytes(task.TotalBytes)}</span>
+                            </div>
+                            <div class="task-info-item">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>${formatSpeed(task.DownloadSpeed)}</span>
+                            </div>
+                            <div class="task-info-item">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>${formatSpeed(task.UploadSpeed)}</span>
+                            </div>
+                            <div class="task-info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>${formatTime(task.RemainTime)}</span>
+                            </div>
+                            <div class="task-info-item">
+                                <i class="fas fa-percentage"></i>
+                                <span>${progressPercent}%</span>
+                            </div>
+                        </div>
+                        <div class="task-progress">
+                            <div class="progress">
+                                <div class="progress-bar ${progressBarClass}" role="progressbar" 
+                                     style="width: ${progressPercent}%" 
+                                     aria-valuenow="${progressPercent}" 
+                                     aria-valuemin="0" 
+                                     aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        <div class="task-actions">
+                            ${actions}
+                        </div>
+                        ${filesListHtml}
+                    </div>
+                `;
+            }
+
+            // 增量更新任务（不重建DOM）
+            function updateTasks() {
+                var filteredTasks = taskList.filter(function (task) {
+                    if (currentFilter === 'all') return true;
+                    return getFilterCategory(task.State, task.IsDeleted) === currentFilter;
+                });
+
+                var $taskList = $('#taskList');
+                var existingTaskIds = [];
+
+                // 更新现有任务
+                filteredTasks.forEach(function (task) {
+                    existingTaskIds.push(task.Id);
+                    var $existingTask = $taskList.find(`[data-task-id="${task.Id}"]`);
+                    
+                    if ($existingTask.length > 0) {
+                        // 任务存在，只更新变化的部分
+                        updateTaskElement($existingTask, task);
+                    } else {
+                        // 新任务，添加到列表
+                        $taskList.append(buildTaskHtml(task));
+                    }
+                });
+
+                // 移除已删除的任务
+                $taskList.find('.task-item').each(function () {
+                    var taskId = $(this).data('task-id');
+                    if (existingTaskIds.indexOf(taskId) === -1) {
+                        $(this).remove();
+                    }
+                });
+            }
+
+            // 更新单个任务元素
+            function updateTaskElement($element, task) {
+                var statusInfo = getStatusInfo(task.StateText || task.State);
+                var statusClass = 'status-' + statusInfo.class;
+                var statusText = statusInfo.text;
+                var progressPercent = (task.Progress * 100).toFixed(1);
+
+                // 只更新变化的部分，避免重建整个DOM
+                
+                // 检查并更新 IsDeleted 状态
+                var currentIsDeleted = $element.attr('data-deleted') === 'true';
+                if (currentIsDeleted !== task.IsDeleted) {
+                    // IsDeleted 状态变化，需要重新构建整个任务项
+                    var newTaskHtml = buildTaskHtml(task);
+                    $element.replaceWith(newTaskHtml);
+                    return; // 已经替换整个元素，直接返回
+                }
+                
+                // 更新状态
+                var $status = $element.find('.task-status');
+                if ($status.text() !== statusText) {
+                    $status.attr('class', 'task-status ' + statusClass).text(statusText);
+                }
+                
+                // 更新数据属性
+                $element.attr('data-status', task.State);
+                $element.attr('data-deleted', task.IsDeleted);
+
+                // 更新信息区域
+                var $infoItems = $element.find('.task-info-item span');
+                $infoItems.eq(0).text(formatBytes(task.DownloadedBytes) + ' / ' + formatBytes(task.TotalBytes));
+                $infoItems.eq(1).text(formatSpeed(task.DownloadSpeed));
+                $infoItems.eq(2).text(formatSpeed(task.UploadSpeed));
+                $infoItems.eq(3).text(formatTime(task.RemainTime));
+                $infoItems.eq(4).text(progressPercent + '%');
+
+                // 更新进度条
+                var $progressBar = $element.find('.progress-bar');
+                $progressBar.css('width', progressPercent + '%').attr('aria-valuenow', progressPercent);
+                
+                // 更新进度条颜色（如果状态变化）
+                var progressBarClass = {
+                    'downloading': 'bg-primary',
+                    'starting': 'bg-primary',
+                    'hashing': 'bg-info',
+                    'metadata': 'bg-info',
+                    'seeding': 'bg-success',
+                    'paused': 'bg-warning',
+                    'stopped': 'bg-warning',
+                    'stopping': 'bg-warning',
+                    'error': 'bg-danger',
+                    'waitingforstart': 'bg-secondary'
+                }[statusInfo.class] || 'bg-secondary';
+                
+                $progressBar.attr('class', 'progress-bar ' + progressBarClass);
+
+                // 更新操作按钮（根据 IsDeleted 和状态）
+                var $actions = $element.find('.task-actions');
+                var newActions = '';
+                
+                if (task.IsDeleted) {
+                    // 回收站中的任务
+                    newActions += `<button class="btn btn-sm btn-success" onclick="resumeTask('${task.Id}')">
+                        <i class="fas fa-play"></i> 重新开始下载
+                    </button>`;
+                    newActions += `<button class="btn btn-sm btn-danger" onclick="deleteTask('${task.Id}', true)">
+                        <i class="fas fa-trash-alt"></i> 彻底删除
+                    </button>`;
+                } else {
+                    // 正常任务
+                    if (task.State === 'Downloading' || task.State === 'Starting' || task.State === 'WaitingForStart' || task.State === 'Seeding') {
+                        newActions += `<button class="btn btn-sm btn-warning" onclick="pauseTask('${task.Id}')">
+                            <i class="fas fa-pause"></i> 暂停
+                        </button>`;
+                    }
+                    if (task.State === 'Paused' || task.State === 'Stopped' || task.State === 'Error') {
+                        newActions += `<button class="btn btn-sm btn-success" onclick="resumeTask('${task.Id}')">
+                            <i class="fas fa-play"></i> 继续
+                        </button>`;
+                    }
+                    newActions += `<button class="btn btn-sm btn-danger" onclick="deleteTask('${task.Id}', false)">
+                        <i class="fas fa-times"></i> 移除
+                    </button>`;
+                    newActions += `<button class="btn btn-sm btn-danger" onclick="deleteTask('${task.Id}', true)">
+                        <i class="fas fa-trash"></i> 删除文件
+                    </button>`;
+                }
+                
+                // 检查按钮内容是否变化（比较 HTML 内容）
+                if ($actions.html().trim().replace(/\s+/g, ' ') !== newActions.trim().replace(/\s+/g, ' ')) {
+                    $actions.html(newActions);
+                }
+            }
+
+            function updateCounts() {
+                var counts = {
+                    all: taskList.length,
+                    downloading: taskList.filter(t => getFilterCategory(t.State, t.IsDeleted) === 'downloading').length,
+                    completed: taskList.filter(t => getFilterCategory(t.State, t.IsDeleted) === 'completed').length,
+                    paused: taskList.filter(t => getFilterCategory(t.State, t.IsDeleted) === 'paused').length,
+                    failed: taskList.filter(t => getFilterCategory(t.State, t.IsDeleted) === 'failed').length,
+                    deleted: taskList.filter(t => t.IsDeleted).length
+                };
+
+                $('#count-all').text(counts.all);
+                $('#count-downloading').text(counts.downloading);
+                $('#count-completed').text(counts.completed);
+                $('#count-paused').text(counts.paused);
+                $('#count-failed').text(counts.failed);
+                $('#count-deleted').text(counts.deleted);
+            }
+
+            // 筛选功能
+            $('.filter-tabs .btn').click(function () {
+                $('.filter-tabs .btn').removeClass('active btn-primary').addClass('btn-outline-primary');
+                $(this).removeClass('btn-outline-primary').addClass('btn-primary active');
+                currentFilter = $(this).data('filter');
+                renderTasks();
+            });
+
+            // 工具栏按钮
+            $('#addTaskBtn').click(function () {
+                $('#addTaskModal').modal('show');
+            });
+
+            $('#confirmAddTask').click(function () {
+                var url = $('#taskUrl').val();
+                var path = $('#taskPath').val();
+                
+                if (!url) {
+                    alert('请输入磁力链接');
+                    return;
+                }
+
+                if (!url.toLowerCase().startsWith('magnet:')) {
+                    alert('请输入有效的磁力链接（以 magnet: 开头）');
+                    return;
+                }
+
+                // 调用真实API添加任务
+                // 构建请求参数（保存路径暂时不支持，API未提供该参数）
+                // 注意：当前API仅支持magnet参数，path参数需要后端API支持
+                $.ajax({
+                    url: '/api/v1/download/tasks/add',
+                    method: 'GET',
+                    data: { magnet: url },
+                    success: function (response) {
+                        if (response) {
+                            alert('任务添加成功！' + (path ? '\n注意：保存路径参数暂不支持，将使用默认路径' : ''));
+                            $('#addTaskModal').modal('hide');
+                            $('#addTaskForm')[0].reset();
+                            loadTasks(false); // 重新加载任务列表
+                        } else {
+                            alert('任务添加失败，请检查磁力链接是否正确');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        alert('添加任务失败：' + error);
+                    }
+                });
+            });
+
+            $('#refreshBtn').click(function () {
+                var $refreshBtn = $(this);
+                var $icon = $refreshBtn.find('i');
+                $icon.addClass('fa-spin');
+                $refreshBtn.css('opacity', '0.6');
+                loadTasks(false);
+                setTimeout(function() {
+                    $icon.removeClass('fa-spin');
+                    $refreshBtn.css('opacity', '1');
+                }, 500);
+            });
+
+            // 任务操作
+            window.pauseTask = function (taskId) {
+                $.ajax({
+                    url: '/api/v1/download/tasks/' + taskId + '/pause',
+                    method: 'GET',
+                    success: function (response) {
+                        loadTasks(false);
+                    },
+                    error: function (xhr, status, error) {
+                        alert('暂停任务失败：' + error);
+                    }
+                });
+            };
+
+            window.resumeTask = function (taskId) {
+                $.ajax({
+                    url: '/api/v1/download/tasks/' + taskId + '/start',
+                    method: 'GET',
+                    success: function (response) {
+                        loadTasks(false);
+                    },
+                    error: function (xhr, status, error) {
+                        alert('继续任务失败：' + error);
+                    }
+                });
+            };
+
+            window.deleteTask = function (taskId, removeFile) {
+                // 检查任务是否在回收站
+                var task = taskList.find(t => t.Id === taskId);
+                var isInRecycleBin = task && task.IsDeleted;
+                
+                var message = '';
+                if (isInRecycleBin && removeFile) {
+                    message = '确定要彻底删除此任务吗？此操作不可恢复！';
+                } else if (removeFile) {
+                    message = '确定要删除此任务并删除文件吗？此操作不可恢复！';
+                } else {
+                    message = '确定要移除此任务吗？（文件不会被删除）';
+                }
+                
+                if (!confirm(message)) {
+                    return;
+                }
+
+                $.ajax({
+                    url: '/api/v1/download/tasks/' + taskId + '/delete?remove=' + (removeFile ? '1' : '0'),
+                    method: 'GET',
+                    success: function (response) {
+                        loadTasks(false);
+                    },
+                    error: function (xhr, status, error) {
+                        alert('删除任务失败：' + error);
+                    }
+                });
+            };
+
+            // 恢复任务（从回收站恢复）
+            // 注意：回收站任务通过"重新开始下载"（start）即可自动移出回收站
+            window.restoreTask = function (taskId) {
+                // 直接调用 start 接口，服务器会自动将任务移出回收站
+                $.ajax({
+                    url: '/api/v1/download/tasks/' + taskId + '/start',
+                    method: 'GET',
+                    success: function (response) {
+                        loadTasks(false);
+                    },
+                    error: function (xhr, status, error) {
+                        alert('恢复任务失败：' + error);
+                    }
+                });
+            };
+
+            // 切换文件列表显示
+            window.toggleTaskFiles = function (taskId) {
+                var $filesList = $('#files-' + taskId);
+                var $icon = $('#files-icon-' + taskId);
+                
+                if ($filesList.is(':visible')) {
+                    $filesList.slideUp(200);
+                    $icon.removeClass('fa-chevron-up').addClass('fa-chevron-down');
+                } else {
+                    $filesList.slideDown(200);
+                    $icon.removeClass('fa-chevron-down').addClass('fa-chevron-up');
+                }
+            };
+
+            // 设置默认筛选为"下载中"
+            currentFilter = 'downloading';
+            $('.filter-tabs .btn').removeClass('active btn-primary').addClass('btn-outline-primary');
+            $('.filter-tabs .btn[data-filter="downloading"]').removeClass('btn-outline-primary').addClass('btn-primary active');
+
+            // 初始加载
+            loadTasks(true);
+
+            // 自动刷新（每3秒更新一次）
+            autoRefreshInterval = setInterval(function () {
+                // 检查是否有用户交互（例如输入框获得焦点）
+                if (!$('input:focus, button:focus').length) {
+                    loadTasks(false);
+                }
+            }, 3000);
+
+            // 页面卸载时清除定时器
+            $(window).on('beforeunload', function () {
+                if (autoRefreshInterval) {
+                    clearInterval(autoRefreshInterval);
+                }
+            });
+        });
+    }
+</script>
+
+</body>
+
+</html>
